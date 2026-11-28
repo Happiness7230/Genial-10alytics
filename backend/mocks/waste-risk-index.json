@@ -1,0 +1,166 @@
+{
+  "synthetic": true,
+  "description": "Waste-risk index ranking from LOS, readmissions, ICU occupancy, and spend",
+  "ranking": [
+    {
+      "country_name": "South Korea",
+      "income_group": "High income",
+      "waste_risk_index": 7.74
+    },
+    {
+      "country_name": "Japan",
+      "income_group": "High income",
+      "waste_risk_index": 5.8
+    },
+    {
+      "country_name": "Switzerland",
+      "income_group": "High income",
+      "waste_risk_index": 4.44
+    },
+    {
+      "country_name": "Germany",
+      "income_group": "High income",
+      "waste_risk_index": 4.09
+    },
+    {
+      "country_name": "France",
+      "income_group": "High income",
+      "waste_risk_index": 3.48
+    },
+    {
+      "country_name": "Italy",
+      "income_group": "High income",
+      "waste_risk_index": 3.35
+    },
+    {
+      "country_name": "Austria",
+      "income_group": "High income",
+      "waste_risk_index": 2.98
+    },
+    {
+      "country_name": "Finland",
+      "income_group": "High income",
+      "waste_risk_index": 2.72
+    },
+    {
+      "country_name": "Spain",
+      "income_group": "High income",
+      "waste_risk_index": 2.06
+    },
+    {
+      "country_name": "Canada",
+      "income_group": "High income",
+      "waste_risk_index": 1.92
+    },
+    {
+      "country_name": "United Kingdom",
+      "income_group": "High income",
+      "waste_risk_index": 1.41
+    },
+    {
+      "country_name": "New Zealand",
+      "income_group": "High income",
+      "waste_risk_index": 0.09
+    },
+    {
+      "country_name": "Denmark",
+      "income_group": "High income",
+      "waste_risk_index": -0.95
+    },
+    {
+      "country_name": "Australia",
+      "income_group": "High income",
+      "waste_risk_index": -1.75
+    },
+    {
+      "country_name": "United States",
+      "income_group": "High income",
+      "waste_risk_index": -2.54
+    },
+    {
+      "country_name": "Ireland",
+      "income_group": "High income",
+      "waste_risk_index": -2.99
+    },
+    {
+      "country_name": "Netherlands",
+      "income_group": "High income",
+      "waste_risk_index": -3.86
+    },
+    {
+      "country_name": "Norway",
+      "income_group": "High income",
+      "waste_risk_index": -4.11
+    },
+    {
+      "country_name": "Sweden",
+      "income_group": "High income",
+      "waste_risk_index": -4.78
+    },
+    {
+      "country_name": "Brazil",
+      "income_group": "Upper middle income",
+      "waste_risk_index": -12.95
+    },
+    {
+      "country_name": "China",
+      "income_group": "Upper middle income",
+      "waste_risk_index": -16.11
+    },
+    {
+      "country_name": "Mexico",
+      "income_group": "Upper middle income",
+      "waste_risk_index": -22.11
+    },
+    {
+      "country_name": "South Africa",
+      "income_group": "Upper middle income",
+      "waste_risk_index": -22.65
+    },
+    {
+      "country_name": "T\u00fcrkiye",
+      "income_group": "Upper middle income",
+      "waste_risk_index": -34.01
+    },
+    {
+      "country_name": "Egypt",
+      "income_group": "Lower middle income",
+      "waste_risk_index": -102.83
+    },
+    {
+      "country_name": "Kenya",
+      "income_group": "Lower middle income",
+      "waste_risk_index": -141.59
+    },
+    {
+      "country_name": "Nigeria",
+      "income_group": "Lower middle income",
+      "waste_risk_index": -176.71
+    },
+    {
+      "country_name": "India",
+      "income_group": "Lower middle income",
+      "waste_risk_index": -195.72
+    },
+    {
+      "country_name": "Rwanda",
+      "income_group": "Low income",
+      "waste_risk_index": -261.52
+    },
+    {
+      "country_name": "Malawi",
+      "income_group": "Low income",
+      "waste_risk_index": -305.32
+    },
+    {
+      "country_name": "Uganda",
+      "income_group": "Low income",
+      "waste_risk_index": -378.93
+    },
+    {
+      "country_name": "Ethiopia",
+      "income_group": "Low income",
+      "waste_risk_index": -499.21
+    }
+  ]
+}

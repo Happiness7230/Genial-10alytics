@@ -1,0 +1,75 @@
+{
+  "synthetic": true,
+  "series": [
+    {
+      "survey_year": 2018,
+      "group_name": "United Kingdom",
+      "avg_burnout": 59.33333333333334
+    },
+    {
+      "survey_year": 2018,
+      "group_name": "Other High Income",
+      "avg_burnout": 58.05945945945943
+    },
+    {
+      "survey_year": 2019,
+      "group_name": "United Kingdom",
+      "avg_burnout": 61.86666666666667
+    },
+    {
+      "survey_year": 2019,
+      "group_name": "Other High Income",
+      "avg_burnout": 59.866216216216195
+    },
+    {
+      "survey_year": 2020,
+      "group_name": "United Kingdom",
+      "avg_burnout": 67.65833333333333
+    },
+    {
+      "survey_year": 2020,
+      "group_name": "Other High Income",
+      "avg_burnout": 65.57027027027029
+    },
+    {
+      "survey_year": 2021,
+      "group_name": "United Kingdom",
+      "avg_burnout": 70.76666666666667
+    },
+    {
+      "survey_year": 2021,
+      "group_name": "Other High Income",
+      "avg_burnout": 69.47297297297297
+    },
+    {
+      "survey_year": 2022,
+      "group_name": "United Kingdom",
+      "avg_burnout": 74.1
+    },
+    {
+      "survey_year": 2022,
+      "group_name": "Other High Income",
+      "avg_burnout": 72.22432432432431
+    },
+    {
+      "survey_year": 2023,
+      "group_name": "United Kingdom",
+      "avg_burnout": 72.18333333333334
+    },
+    {
+      "survey_year": 2023,
+      "group_name": "Other High Income",
+      "avg_burnout": 67.43310810810812
+    },
+    {
+      "survey_year": 2024,
+      "group_name": "United Kingdom",
+      "avg_burnout": 69.85
+    },
+    {
+      "survey_year": 2024,
+      "group_name": "Other High Income",
+      "avg_burnout": 63.423648648648694
+    }
+  ]
+}

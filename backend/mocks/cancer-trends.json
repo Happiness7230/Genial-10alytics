@@ -1,0 +1,76 @@
+{
+  "synthetic": true,
+  "metric": "cancer_incidence_per_100k",
+  "series": [
+    {
+      "year": 2018,
+      "income_group": "High income",
+      "avg_incidence": 663.7099207083872
+    },
+    {
+      "year": 2018,
+      "income_group": "Low income",
+      "avg_incidence": 77.246875
+    },
+    {
+      "year": 2019,
+      "income_group": "High income",
+      "avg_incidence": 667.9091749370567
+    },
+    {
+      "year": 2019,
+      "income_group": "Low income",
+      "avg_incidence": 74.89499999999998
+    },
+    {
+      "year": 2020,
+      "income_group": "High income",
+      "avg_incidence": 671.5364547948142
+    },
+    {
+      "year": 2020,
+      "income_group": "Low income",
+      "avg_incidence": 73.915625
+    },
+    {
+      "year": 2021,
+      "income_group": "Low income",
+      "avg_incidence": 71.405
+    },
+    {
+      "year": 2021,
+      "income_group": "High income",
+      "avg_incidence": 675.3704471425898
+    },
+    {
+      "year": 2022,
+      "income_group": "High income",
+      "avg_incidence": 679.4655986173366
+    },
+    {
+      "year": 2022,
+      "income_group": "Low income",
+      "avg_incidence": 71.17125000000001
+    },
+    {
+      "year": 2023,
+      "income_group": "High income",
+      "avg_incidence": 683.236105664702
+    },
+    {
+      "year": 2023,
+      "income_group": "Low income",
+      "avg_incidence": 69.25874999999999
+    },
+    {
+      "year": 2024,
+      "income_group": "Low income",
+      "avg_incidence": 68.601875
+    },
+    {
+      "year": 2024,
+      "income_group": "High income",
+      "avg_incidence": 688.0671387092762
+    }
+  ]
+}

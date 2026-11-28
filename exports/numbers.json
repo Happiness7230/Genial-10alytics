@@ -1,0 +1,41 @@
+{
+  "09_waste_risk": {
+    "top_country": "South Korea",
+    "top_index": 7.74,
+    "top_10_countries": [
+      "South Korea",
+      "Japan",
+      "Switzerland",
+      "Germany",
+      "France",
+      "Italy",
+      "Austria",
+      "Finland",
+      "Spain",
+      "Canada"
+    ]
+  },
+  "02_shock_recovery": {
+    "uk_icu_peak_val": 91.63335961108922,
+    "uk_icu_peak_quarter": "2021 Q1",
+    "uk_ed_trough_val": 67.52332442809384,
+    "uk_ed_trough_quarter": "2022 Q3",
+    "biggest_shock_country": "Egypt",
+    "biggest_shock_change": 20.1
+  },
+  "05_workforce": {
+    "vacancy_burnout_corr": 0.58,
+    "uk_peak_burnout_year": 2022,
+    "uk_peak_burnout_val": 74.1
+  },
+  "03_elective": {
+    "global_wait_2019": 9.5,
+    "global_wait_2021": 17.8,
+    "global_change": 8.3
+  },
+  "04_spending": {
+    "uk_avg_spend": 4758.0,
+    "eu_avg_spend": 5544.0,
+    "gap": -786.0
+  }
+}

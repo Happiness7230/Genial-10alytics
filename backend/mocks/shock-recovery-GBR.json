@@ -1,0 +1,184 @@
+{
+  "synthetic": true,
+  "country": "GBR",
+  "series": [
+    {
+      "year_quarter": "2018 Q1",
+      "icu_occupancy_pct": 80.78003474503276,
+      "ed_4hr_pct": 85.246654695689,
+      "pandemic_phase": "Pre-Pandemic"
+    },
+    {
+      "year_quarter": "2018 Q2",
+      "icu_occupancy_pct": 82.07332661790683,
+      "ed_4hr_pct": 85.30662491423233,
+      "pandemic_phase": "Pre-Pandemic"
+    },
+    {
+      "year_quarter": "2018 Q3",
+      "icu_occupancy_pct": 79.71336369874012,
+      "ed_4hr_pct": 84.88665673951444,
+      "pandemic_phase": "Pre-Pandemic"
+    },
+    {
+      "year_quarter": "2018 Q4",
+      "icu_occupancy_pct": 80.63002817559381,
+      "ed_4hr_pct": 85.14998613118439,
+      "pandemic_phase": "Pre-Pandemic"
+    },
+    {
+      "year_quarter": "2019 Q1",
+      "icu_occupancy_pct": 80.04333201944554,
+      "ed_4hr_pct": 84.43999912407479,
+      "pandemic_phase": "Pre-Pandemic"
+    },
+    {
+      "year_quarter": "2019 Q2",
+      "icu_occupancy_pct": 80.30334311449802,
+      "ed_4hr_pct": 84.79669484226048,
+      "pandemic_phase": "Pre-Pandemic"
+    },
+    {
+      "year_quarter": "2019 Q3",
+      "icu_occupancy_pct": 81.18339391815938,
+      "ed_4hr_pct": 84.79332545000656,
+      "pandemic_phase": "Pre-Pandemic"
+    },
+    {
+      "year_quarter": "2019 Q4",
+      "icu_occupancy_pct": 80.79669776201112,
+      "ed_4hr_pct": 84.86999810216207,
+      "pandemic_phase": "Pre-Pandemic"
+    },
+    {
+      "year_quarter": "2020 Q1",
+      "icu_occupancy_pct": 82.71005708112527,
+      "ed_4hr_pct": 84.04330720156499,
+      "pandemic_phase": "Pre-Pandemic"
+    },
+    {
+      "year_quarter": "2020 Q2",
+      "icu_occupancy_pct": 89.91666739660434,
+      "ed_4hr_pct": 86.79667732375655,
+      "pandemic_phase": "Acute Pandemic"
+    },
+    {
+      "year_quarter": "2020 Q3",
+      "icu_occupancy_pct": 86.84001518270341,
+      "ed_4hr_pct": 85.20662637410766,
+      "pandemic_phase": "Acute Pandemic"
+    },
+    {
+      "year_quarter": "2020 Q4",
+      "icu_occupancy_pct": 90.93999766419948,
+      "ed_4hr_pct": 81.98001138702756,
+      "pandemic_phase": "Acute Pandemic"
+    },
+    {
+      "year_quarter": "2021 Q1",
+      "icu_occupancy_pct": 91.63335961108922,
+      "ed_4hr_pct": 81.13332457408139,
+      "pandemic_phase": "Acute Pandemic"
+    },
+    {
+      "year_quarter": "2021 Q2",
+      "icu_occupancy_pct": 87.18338515890743,
+      "ed_4hr_pct": 79.24665907531497,
+      "pandemic_phase": "Acute Pandemic"
+    },
+    {
+      "year_quarter": "2021 Q3",
+      "icu_occupancy_pct": 87.68000992715221,
+      "ed_4hr_pct": 74.95003138731953,
+      "pandemic_phase": "Acute Pandemic"
+    },
+    {
+      "year_quarter": "2021 Q4",
+      "icu_occupancy_pct": 84.20339275025913,
+      "ed_4hr_pct": 71.97661571701778,
+      "pandemic_phase": "Recovery"
+    },
+    {
+      "year_quarter": "2022 Q1",
+      "icu_occupancy_pct": 82.9500138688156,
+      "ed_4hr_pct": 71.00996510897969,
+      "pandemic_phase": "Recovery"
+    },
+    {
+      "year_quarter": "2022 Q2",
+      "icu_occupancy_pct": 84.84672330982933,
+      "ed_4hr_pct": 69.55002408794289,
+      "pandemic_phase": "Recovery"
+    },
+    {
+      "year_quarter": "2022 Q3",
+      "icu_occupancy_pct": 83.02669236047241,
+      "ed_4hr_pct": 67.52332442809384,
+      "pandemic_phase": "Recovery"
+    },
+    {
+      "year_quarter": "2022 Q4",
+      "icu_occupancy_pct": 81.71330530372708,
+      "ed_4hr_pct": 70.18999547438649,
+      "pandemic_phase": "Recovery"
+    },
+    {
+      "year_quarter": "2023 Q1",
+      "icu_occupancy_pct": 80.43337129009181,
+      "ed_4hr_pct": 70.88334282252296,
+      "pandemic_phase": "Post-Pandemic"
+    },
+    {
+      "year_quarter": "2023 Q2",
+      "icu_occupancy_pct": 80.26005781106294,
+      "ed_4hr_pct": 73.95328398954729,
+      "pandemic_phase": "Post-Pandemic"
+    },
+    {
+      "year_quarter": "2023 Q3",
+      "icu_occupancy_pct": 79.97338209316925,
+      "ed_4hr_pct": 74.66995138615161,
+      "pandemic_phase": "Post-Pandemic"
+    },
+    {
+      "year_quarter": "2023 Q4",
+      "icu_occupancy_pct": 79.60338983050848,
+      "ed_4hr_pct": 74.62329377071198,
+      "pandemic_phase": "Post-Pandemic"
+    },
+    {
+      "year_quarter": "2024 Q1",
+      "icu_occupancy_pct": 80.45003722682083,
+      "ed_4hr_pct": 75.80995926947838,
+      "pandemic_phase": "Post-Pandemic"
+    },
+    {
+      "year_quarter": "2024 Q2",
+      "icu_occupancy_pct": 80.11669075460956,
+      "ed_4hr_pct": 76.3099928466109,
+      "pandemic_phase": "Post-Pandemic"
+    },
+    {
+      "year_quarter": "2024 Q3",
+      "icu_occupancy_pct": 80.06337464780508,
+      "ed_4hr_pct": 77.49665542562664,
+      "pandemic_phase": "Post-Pandemic"
+    },
+    {
+      "year_quarter": "2024 Q4",
+      "icu_occupancy_pct": 80.8633804873064,
+      "ed_4hr_pct": 76.85000218981298,
+      "pandemic_phase": "Post-Pandemic"
+    }
+  ],
+  "headline": {
+    "icu_peak": {
+      "value": 91.63335961108922,
+      "quarter": "2021 Q1"
+    },
+    "ed_trough": {
+      "value": 67.52332442809384,
+      "quarter": "2022 Q3"
+    }
+  }
+}

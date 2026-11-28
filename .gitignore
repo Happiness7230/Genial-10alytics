@@ -10,4 +10,4 @@ test-results
 *.tsbuildinfo
 .DS_Store
 Thumbs.db
-.agent
+.agentanalysis/health.duckdb

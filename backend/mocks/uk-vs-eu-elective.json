@@ -1,0 +1,41 @@
+{
+  "synthetic": true,
+  "metric": "elective_wait_weeks",
+  "rows": [
+    {
+      "year": 2018,
+      "uk_waits": 7.73,
+      "eu_avg_waits": 8.94
+    },
+    {
+      "year": 2019,
+      "uk_waits": 7.8,
+      "eu_avg_waits": 8.95
+    },
+    {
+      "year": 2020,
+      "uk_waits": 11.84,
+      "eu_avg_waits": 13.48
+    },
+    {
+      "year": 2021,
+      "uk_waits": 13.79,
+      "eu_avg_waits": 19.38
+    },
+    {
+      "year": 2022,
+      "uk_waits": 14.9,
+      "eu_avg_waits": 14.95
+    },
+    {
+      "year": 2023,
+      "uk_waits": 15.61,
+      "eu_avg_waits": 12.65
+    },
+    {
+      "year": 2024,
+      "uk_waits": 15.42,
+      "eu_avg_waits": 11.51
+    }
+  ]
+}
