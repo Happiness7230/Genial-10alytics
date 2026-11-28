@@ -1,0 +1,18 @@
+{
+  "name": "Genial Workspace",
+  "short_name": "Genial",
+  "description": "Precision SaaS workspace and studio design system.",
+  "start_url": "/dashboard",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#FCFCFD",
+  "theme_color": "#5E6AD2",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

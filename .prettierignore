@@ -1,0 +1,9 @@
+dist
+coverage
+node_modules
+storybook-static
+playwright-report
+test-results
+*.tsbuildinfo
+.env.local
+.env.*.local
