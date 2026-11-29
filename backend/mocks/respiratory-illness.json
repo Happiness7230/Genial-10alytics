@@ -1,0 +1,147 @@
+{
+  "synthetic": true,
+  "country": "GBR",
+  "baseline": 10.49,
+  "series": [
+    {
+      "year_quarter": "2018 Q1",
+      "respiratory_illness_pct": 10.404008379684377,
+      "pandemic_phase": "Pre-Pandemic"
+    },
+    {
+      "year_quarter": "2018 Q2",
+      "respiratory_illness_pct": 10.6940026861706,
+      "pandemic_phase": "Pre-Pandemic"
+    },
+    {
+      "year_quarter": "2018 Q3",
+      "respiratory_illness_pct": 10.55500401465715,
+      "pandemic_phase": "Pre-Pandemic"
+    },
+    {
+      "year_quarter": "2018 Q4",
+      "respiratory_illness_pct": 10.291667469598098,
+      "pandemic_phase": "Pre-Pandemic"
+    },
+    {
+      "year_quarter": "2019 Q1",
+      "respiratory_illness_pct": 10.28467422882086,
+      "pandemic_phase": "Pre-Pandemic"
+    },
+    {
+      "year_quarter": "2019 Q2",
+      "respiratory_illness_pct": 10.602674491598417,
+      "pandemic_phase": "Pre-Pandemic"
+    },
+    {
+      "year_quarter": "2019 Q3",
+      "respiratory_illness_pct": 10.379003781077095,
+      "pandemic_phase": "Pre-Pandemic"
+    },
+    {
+      "year_quarter": "2019 Q4",
+      "respiratory_illness_pct": 10.379671966014103,
+      "pandemic_phase": "Pre-Pandemic"
+    },
+    {
+      "year_quarter": "2020 Q1",
+      "respiratory_illness_pct": 10.794676126658782,
+      "pandemic_phase": "Pre-Pandemic"
+    },
+    {
+      "year_quarter": "2020 Q2",
+      "respiratory_illness_pct": 12.353999182469817,
+      "pandemic_phase": "Acute Pandemic"
+    },
+    {
+      "year_quarter": "2020 Q3",
+      "respiratory_illness_pct": 11.451002204411743,
+      "pandemic_phase": "Acute Pandemic"
+    },
+    {
+      "year_quarter": "2020 Q4",
+      "respiratory_illness_pct": 12.10266690024672,
+      "pandemic_phase": "Acute Pandemic"
+    },
+    {
+      "year_quarter": "2021 Q1",
+      "respiratory_illness_pct": 12.587336895429129,
+      "pandemic_phase": "Acute Pandemic"
+    },
+    {
+      "year_quarter": "2021 Q2",
+      "respiratory_illness_pct": 11.84699557657776,
+      "pandemic_phase": "Acute Pandemic"
+    },
+    {
+      "year_quarter": "2021 Q3",
+      "respiratory_illness_pct": 11.824335829720141,
+      "pandemic_phase": "Acute Pandemic"
+    },
+    {
+      "year_quarter": "2021 Q4",
+      "respiratory_illness_pct": 11.113669250645996,
+      "pandemic_phase": "Recovery"
+    },
+    {
+      "year_quarter": "2022 Q1",
+      "respiratory_illness_pct": 11.039015898042306,
+      "pandemic_phase": "Recovery"
+    },
+    {
+      "year_quarter": "2022 Q2",
+      "respiratory_illness_pct": 10.685011022058717,
+      "pandemic_phase": "Recovery"
+    },
+    {
+      "year_quarter": "2022 Q3",
+      "respiratory_illness_pct": 10.55133782974934,
+      "pandemic_phase": "Recovery"
+    },
+    {
+      "year_quarter": "2022 Q4",
+      "respiratory_illness_pct": 10.83432692448065,
+      "pandemic_phase": "Recovery"
+    },
+    {
+      "year_quarter": "2023 Q1",
+      "respiratory_illness_pct": 10.475004014657147,
+      "pandemic_phase": "Post-Pandemic"
+    },
+    {
+      "year_quarter": "2023 Q2",
+      "respiratory_illness_pct": 10.396336588855311,
+      "pandemic_phase": "Post-Pandemic"
+    },
+    {
+      "year_quarter": "2023 Q3",
+      "respiratory_illness_pct": 10.53633425305479,
+      "pandemic_phase": "Post-Pandemic"
+    },
+    {
+      "year_quarter": "2023 Q4",
+      "respiratory_illness_pct": 10.281330384385175,
+      "pandemic_phase": "Post-Pandemic"
+    },
+    {
+      "year_quarter": "2024 Q1",
+      "respiratory_illness_pct": 10.593339610797237,
+      "pandemic_phase": "Post-Pandemic"
+    },
+    {
+      "year_quarter": "2024 Q2",
+      "respiratory_illness_pct": 10.408009897954713,
+      "pandemic_phase": "Post-Pandemic"
+    },
+    {
+      "year_quarter": "2024 Q3",
+      "respiratory_illness_pct": 10.672003386910758,
+      "pandemic_phase": "Post-Pandemic"
+    },
+    {
+      "year_quarter": "2024 Q4",
+      "respiratory_illness_pct": 10.339327435437013,
+      "pandemic_phase": "Post-Pandemic"
+    }
+  ]
+}

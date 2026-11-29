@@ -8,6 +8,7 @@
 ## Derived Measures
 - **Waste-Risk Index:** Calculated by converting four metrics (LOS, readmissions, ICU occupancy, spend) into z-scores across the 32 countries, then averaging them. Positive = higher risk of resource waste.
 - **Recovery Trajectory:** Evaluated by comparing 2019 baseline waits to 2024 post-pandemic waits for the UK, and comparing against the average of all 10 EU member states in the dataset.
+- **Respiratory Baseline:** Calculated by taking the average of the Pre-Pandemic phase (2018 Q1 to 2020 Q1), and finding the first Post-Pandemic quarter where the recorded respiratory illness dropped below that baseline.
 
 ## Caveats & Limitations
 - **Synthetic Data:** Every figure is simulated. This is a training scenario.

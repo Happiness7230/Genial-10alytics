@@ -31,11 +31,19 @@
   "03_elective": {
     "global_wait_2019": 9.5,
     "global_wait_2021": 17.8,
-    "global_change": 8.3
+    "global_change": 8.3,
+    "countries_increased_4_to_8_weeks": 11,
+    "top_mover_country": "France",
+    "top_mover_change": 22.5
   },
   "04_spending": {
     "uk_avg_spend": 4758.0,
     "eu_avg_spend": 5544.0,
     "gap": -786.0
+  },
+  "02_respiratory": {
+    "baseline_pct": 10.49,
+    "returned_quarter": "2023 Q1",
+    "returned_val": 10.48
   }
 }
