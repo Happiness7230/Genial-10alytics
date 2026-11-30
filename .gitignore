@@ -13,3 +13,4 @@ Thumbs.db
 .agentanalysis/health.duckdb
 analysis/health.duckdb
 *.duckdb
+.agent

@@ -1,3 +1,4 @@
+import type { ZodType, ZodTypeDef } from 'zod';
 import { apiRequest } from '@/lib/http';
 import {
   burnoutTrendSchema,
@@ -26,77 +27,121 @@ import {
   type WorkforceScatterData,
 } from '../schemas/compass.schema';
 
+async function fetchCompassResource<TOutput>(
+  path: string,
+  schema: ZodType<TOutput, ZodTypeDef, unknown>,
+  loadFallback: () => Promise<{ default: unknown }>,
+  signal?: AbortSignal | undefined,
+): Promise<TOutput> {
+  try {
+    return await apiRequest<TOutput>(path, {
+      schema,
+      ...(signal ? { signal } : {}),
+    });
+  } catch (error) {
+    if (signal?.aborted || import.meta.env.DEV) {
+      throw error;
+    }
+    const mod = await loadFallback();
+    return schema.parse(mod.default);
+  }
+}
+
 export const compassApi = {
   numbers(signal?: AbortSignal): Promise<HeadlineNumbers> {
-    return apiRequest<HeadlineNumbers>('/compass/numbers', {
-      schema: headlineNumbersSchema,
-      ...(signal ? { signal } : {}),
-    });
+    return fetchCompassResource(
+      '/compass/numbers',
+      headlineNumbersSchema,
+      () => import('@exports/numbers.json'),
+      signal,
+    );
   },
   shockRecovery(signal?: AbortSignal): Promise<ShockRecoveryData> {
-    return apiRequest<ShockRecoveryData>('/compass/shock-recovery', {
-      schema: shockRecoverySchema,
-      ...(signal ? { signal } : {}),
-    });
+    return fetchCompassResource(
+      '/compass/shock-recovery',
+      shockRecoverySchema,
+      () => import('@backend/mocks/shock-recovery-GBR.json'),
+      signal,
+    );
   },
   countryIcu(signal?: AbortSignal): Promise<CountryComparisonIcuData> {
-    return apiRequest<CountryComparisonIcuData>('/compass/country-icu', {
-      schema: countryComparisonIcuSchema,
-      ...(signal ? { signal } : {}),
-    });
+    return fetchCompassResource(
+      '/compass/country-icu',
+      countryComparisonIcuSchema,
+      () => import('@backend/mocks/country-comparison-icu.json'),
+      signal,
+    );
   },
   ukVsEuElective(signal?: AbortSignal): Promise<UkVsEuElectiveData> {
-    return apiRequest<UkVsEuElectiveData>('/compass/uk-vs-eu-elective', {
-      schema: ukVsEuElectiveSchema,
-      ...(signal ? { signal } : {}),
-    });
+    return fetchCompassResource(
+      '/compass/uk-vs-eu-elective',
+      ukVsEuElectiveSchema,
+      () => import('@backend/mocks/uk-vs-eu-elective.json'),
+      signal,
+    );
   },
   nordicsRecovery(signal?: AbortSignal): Promise<NordicsRecoveryData> {
-    return apiRequest<NordicsRecoveryData>('/compass/nordics-recovery', {
-      schema: nordicsRecoverySchema,
-      ...(signal ? { signal } : {}),
-    });
+    return fetchCompassResource(
+      '/compass/nordics-recovery',
+      nordicsRecoverySchema,
+      () => import('@backend/mocks/nordics-recovery.json'),
+      signal,
+    );
   },
   respiratory(signal?: AbortSignal): Promise<RespiratoryIllnessData> {
-    return apiRequest<RespiratoryIllnessData>('/compass/respiratory-illness', {
-      schema: respiratoryIllnessSchema,
-      ...(signal ? { signal } : {}),
-    });
+    return fetchCompassResource(
+      '/compass/respiratory-illness',
+      respiratoryIllnessSchema,
+      () => import('@backend/mocks/respiratory-illness.json'),
+      signal,
+    );
   },
   workforceScatter(signal?: AbortSignal): Promise<WorkforceScatterData> {
-    return apiRequest<WorkforceScatterData>('/compass/workforce-scatter', {
-      schema: workforceScatterSchema,
-      ...(signal ? { signal } : {}),
-    });
+    return fetchCompassResource(
+      '/compass/workforce-scatter',
+      workforceScatterSchema,
+      () => import('@backend/mocks/workforce-scatter.json'),
+      signal,
+    );
   },
   burnoutTrend(signal?: AbortSignal): Promise<BurnoutTrendData> {
-    return apiRequest<BurnoutTrendData>('/compass/burnout-trend', {
-      schema: burnoutTrendSchema,
-      ...(signal ? { signal } : {}),
-    });
+    return fetchCompassResource(
+      '/compass/burnout-trend',
+      burnoutTrendSchema,
+      () => import('@backend/mocks/burnout-trend.json'),
+      signal,
+    );
   },
   wasteRisk(signal?: AbortSignal): Promise<WasteRiskIndexData> {
-    return apiRequest<WasteRiskIndexData>('/waste-risk', {
-      schema: wasteRiskIndexSchema,
-      ...(signal ? { signal } : {}),
-    });
+    return fetchCompassResource(
+      '/waste-risk',
+      wasteRiskIndexSchema,
+      () => import('@backend/mocks/waste-risk-index.json'),
+      signal,
+    );
   },
   spendingUkVsEu(signal?: AbortSignal): Promise<SpendingUkVsEuData> {
-    return apiRequest<SpendingUkVsEuData>('/compass/spending-uk-vs-eu', {
-      schema: spendingUkVsEuSchema,
-      ...(signal ? { signal } : {}),
-    });
+    return fetchCompassResource(
+      '/compass/spending-uk-vs-eu',
+      spendingUkVsEuSchema,
+      () => import('@backend/mocks/spending-uk-vs-eu.json'),
+      signal,
+    );
   },
   cancerTrends(signal?: AbortSignal): Promise<CancerTrendsData> {
-    return apiRequest<CancerTrendsData>('/compass/cancer-trends', {
-      schema: cancerTrendsSchema,
-      ...(signal ? { signal } : {}),
-    });
+    return fetchCompassResource(
+      '/compass/cancer-trends',
+      cancerTrendsSchema,
+      () => import('@backend/mocks/cancer-trends.json'),
+      signal,
+    );
   },
   electiveTopMovers(signal?: AbortSignal): Promise<ElectiveTopMoversData> {
-    return apiRequest<ElectiveTopMoversData>('/compass/elective-top-movers', {
-      schema: electiveTopMoversSchema,
-      ...(signal ? { signal } : {}),
-    });
+    return fetchCompassResource(
+      '/compass/elective-top-movers',
+      electiveTopMoversSchema,
+      () => import('@backend/mocks/elective-top-movers.json'),
+      signal,
+    );
   },
 };

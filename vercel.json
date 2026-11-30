@@ -27,7 +27,7 @@
         { "key": "Reporting-Endpoints", "value": "csp-endpoint=\"/api/csp-report\"" },
         {
           "key": "Content-Security-Policy-Report-Only",
-          "value": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self' https://YOUR-API-ORIGIN; media-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests; trusted-types genial-ui default; require-trusted-types-for 'script'; report-to csp-endpoint; report-uri /api/csp-report"
+          "value": "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'self'; media-src 'self' blob:; worker-src 'self' blob:; manifest-src 'self'; frame-ancestors 'none'; object-src 'none'; base-uri 'none'; form-action 'self'; upgrade-insecure-requests; trusted-types genial-ui default; require-trusted-types-for 'script'; report-to csp-endpoint; report-uri /api/csp-report"
         }
       ]
     }

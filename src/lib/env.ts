@@ -101,6 +101,13 @@ let cachedEnvFailure: EnvValidationFailure | null = null;
 function resolveInitialEnv(): void {
   if (cachedEnv !== null || cachedEnvFailure !== null) return;
   const metaEnv: Record<string, unknown> = { ...import.meta.env };
+  if (
+    (typeof metaEnv.VITE_API_BASE_URL !== 'string' || metaEnv.VITE_API_BASE_URL.trim() === '') &&
+    import.meta.env.PROD &&
+    typeof window !== 'undefined'
+  ) {
+    metaEnv.VITE_API_BASE_URL = `${window.location.origin}/api`;
+  }
   const result = validateEnv(metaEnv);
   if (result.ok) {
     cachedEnv = result.env;
