@@ -120,9 +120,10 @@ export const handlers = [
       accessToken: 'mem_token_initial',
       expiresInSeconds: 900,
       user: {
-        id: 'usr_1',
-        name: 'Ada Lovelace',
-        email: 'ada@genial.example.com',
+        id: 'usr_chen',
+        name: 'Dr. Sarah Chen',
+        email: 'sarah.chen@regionalhealth.org',
+        title: 'COO · Regional Health Board',
         role: 'owner',
       },
     });

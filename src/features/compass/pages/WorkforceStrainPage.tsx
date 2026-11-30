@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   CartesianGrid,
   Legend,
@@ -17,6 +17,7 @@ import { VIZ_COLORS } from '@/components/modules/Charts';
 import { Alert } from '@/components/ui/Alert';
 import { Select } from '@/components/ui/Select';
 import { Switch } from '@/components/ui/Switch';
+import { AiCopilotButton } from '../components/AiBoardCopilotDrawer';
 import {
   CompassChartCard,
   CompassStatCard,
@@ -28,6 +29,7 @@ import {
   useWorkforceScatterData,
 } from '../hooks/useCompassData';
 import { COMPASS_GLOSSARY } from '../schemas/compass.schema';
+import { useCopilotStore } from '../store/copilotStore';
 
 interface ScatterTooltipPayload {
   payload?: {
@@ -195,6 +197,74 @@ export function WorkforceStrainPage() {
   }, [trendQuery.data]);
 
   const n = numbersQuery.data;
+  const setActiveContext = useCopilotStore((s) => s.setActiveContext);
+
+  useEffect(() => {
+    const corr = n?.['05_workforce'].vacancy_burnout_corr ?? 0.58;
+    const ukPeak = n?.['05_workforce'].uk_peak_burnout_val ?? 74.1;
+    const ukPeakYear = n?.['05_workforce'].uk_peak_burnout_year ?? 2022;
+
+    setActiveContext({
+      screenId: 'workforce-strain',
+      screenTitle: 'Workforce Strain',
+      boardQuestion: 'Board Question 2: Should we spend on hiring, or is our staff burnt out?',
+      activeFilters: {
+        incomeGroup,
+        year: yearFilter,
+        highlightGbr: highlightGbr ? 'Yes' : 'No',
+      },
+      kpis: [
+        {
+          label: 'Vacancy & Burnout Correlation',
+          value: corr.toFixed(2),
+          sublabel: `${scatterQuery.data?.points.length.toLocaleString() ?? '1,484'} observations`,
+          source: 'numbers.json (05_workforce)',
+        },
+        {
+          label: 'UK Burnout Peak',
+          value: ukPeak.toFixed(1),
+          sublabel: `Peaked in ${ukPeakYear}`,
+          source: 'numbers.json (05_workforce)',
+        },
+        {
+          label: 'Filtered Mean Vacancy Rate',
+          value: summaryStats.avgVacancy,
+          sublabel: `${filteredPoints.length.toLocaleString()} observations`,
+          source: 'workforce-scatter.json (filtered)',
+        },
+        {
+          label: 'Filtered Mean Burnout Index',
+          value: summaryStats.avgBurnout,
+          sublabel: '0–100 exhaustion scale',
+          source: 'workforce-scatter.json (filtered)',
+        },
+      ],
+      metricsSummary: {
+        filtered_observations: filteredPoints.length,
+        vacancy_burnout_corr: corr,
+        uk_peak_burnout_val: ukPeak,
+        uk_peak_burnout_year: ukPeakYear,
+        filtered_mean_vacancy: summaryStats.avgVacancy,
+        filtered_mean_burnout: summaryStats.avgBurnout,
+      },
+      sampleRows: filteredPoints.slice(0, 6).map((p) => ({
+        country: p.country,
+        survey_year: p.survey_year,
+        vacancy_rate_pct: Number(p.vacancy_rate_pct.toFixed(1)),
+        burnout_index: Number(p.burnout_index.toFixed(1)),
+      })),
+    });
+  }, [
+    filteredPoints,
+    highlightGbr,
+    incomeGroup,
+    n,
+    scatterQuery.data?.points.length,
+    setActiveContext,
+    summaryStats.avgBurnout,
+    summaryStats.avgVacancy,
+    yearFilter,
+  ]);
 
   return (
     <div className="space-y-6">
@@ -210,6 +280,7 @@ export function WorkforceStrainPage() {
               Workforce Strain
             </h1>
             <MethodologyPopover />
+            <AiCopilotButton />
           </div>
           <p className="max-w-2xl text-xs text-text-2 sm:text-sm">
             Board Question 2: Should we spend on hiring, or is our staff burnt out? Vacancies and burnout show a strong 0.58 correlation across 1,484 observations.
@@ -365,7 +436,7 @@ export function WorkforceStrainPage() {
         </CompassChartCard>
 
         <CompassChartCard
-          title="Burnout Index Over Time: UK vs Other High Income"
+          title="Burnout Trend: UK vs High-Income Peers"
           subtitle="UK burnout peaked in 2022 at 74.1 and remains structurally elevated above high-income peers."
           glossary={COMPASS_GLOSSARY.burnoutIndex}
           height={340}

@@ -4,12 +4,12 @@ import {
   FolderOpen,
   Gauge,
   HeartPulse,
-  Inbox,
   Palette,
   ScrollText,
   Settings,
   Shield,
   ShieldCheck,
+  Sparkles,
   User,
   Users,
 } from 'lucide-react';
@@ -22,6 +22,7 @@ import { NotFoundPage } from '@/components/shared/ErrorPages';
 import type { MobileTabItem } from '@/components/shared/MobileBottomTabBar';
 import type { SidebarSection } from '@/components/shared/Sidebar';
 import { Skeleton } from '@/components/ui/Skeleton';
+import { useCopilotStore } from '@/features/compass/store/copilotStore';
 import { useI18n } from '@/hooks/useI18n';
 import { commandRegistry } from '@/lib/commands';
 
@@ -94,6 +95,25 @@ export function AppShell({
         },
       },
       {
+        id: 'go-files',
+        label: 'Health Authority CSV Import',
+        group: 'Navigation',
+        permission: 'files:manage',
+        icon: <FolderOpen className="h-4 w-4" />,
+        onSelect: () => {
+          void navigate('/files');
+        },
+      },
+      {
+        id: 'open-ai-copilot',
+        label: 'Ask AI Board Copilot',
+        group: 'Actions',
+        icon: <Sparkles className="h-4 w-4" />,
+        onSelect: () => {
+          useCopilotStore.getState().openWithPrompt();
+        },
+      },
+      {
         id: 'go-settings',
         label: t('nav.settings'),
         group: 'Settings',
@@ -138,24 +158,17 @@ export function AppShell({
         label: 'Workspace',
         items: [
           {
-            id: 'inbox',
-            label: t('nav.inbox'),
-            to: '/inbox',
-            icon: <Inbox className="h-4 w-4" />,
-            badge: 1,
+            id: 'files',
+            label: t('nav.files'),
+            to: '/files',
+            permission: 'files:manage',
+            icon: <FolderOpen className="h-4 w-4" />,
           },
           {
             id: 'notifications',
             label: t('nav.notifications'),
             to: '/notifications',
             icon: <Bell className="h-4 w-4" />,
-          },
-          {
-            id: 'files',
-            label: t('nav.files'),
-            to: '/files',
-            permission: 'files:manage',
-            icon: <FolderOpen className="h-4 w-4" />,
           },
         ],
       },

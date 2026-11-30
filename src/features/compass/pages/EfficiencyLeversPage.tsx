@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   Bar,
   BarChart,
@@ -18,11 +18,13 @@ import { SearchInput } from '@/components/ui/SearchInput';
 import { Select } from '@/components/ui/Select';
 import { SegmentedControl } from '@/components/ui/ToggleGroup';
 import { useI18n } from '@/hooks/useI18n';
+import { AiCopilotButton } from '../components/AiBoardCopilotDrawer';
 import {
   CompassChartCard,
   CompassStatCard,
   MethodologyPopover,
 } from '../components/CompassShared';
+import { WhatIfImpactSimulator } from '../components/WhatIfImpactSimulator';
 import {
   useCancerTrendsData,
   useCompassNumbers,
@@ -31,6 +33,8 @@ import {
   useWasteRiskData,
 } from '../hooks/useCompassData';
 import { COMPASS_GLOSSARY } from '../schemas/compass.schema';
+import { useCopilotStore } from '../store/copilotStore';
+import { calculateImpactSimulation } from '../utils/impactSimulator';
 
 interface TooltipEntry {
   name?: string | number | undefined;
@@ -89,6 +93,8 @@ export function EfficiencyLeversPage() {
   const [incomeFilter, setIncomeFilter] = useState<string>('all');
   const [topLimit, setTopLimit] = useState<'10' | '15' | 'all'>('10');
   const [countrySearch, setCountrySearch] = useState('');
+  const [losReductionPct, setLosReductionPct] = useState<number>(10);
+  const [vacancyReductionPct, setVacancyReductionPct] = useState<number>(15);
 
   const numbersQuery = useCompassNumbers();
   const wasteQuery = useWasteRiskData();
@@ -138,6 +144,84 @@ export function EfficiencyLeversPage() {
   const euSpend = n?.['04_spending'].eu_avg_spend ?? 5544;
   const spendGap = n?.['04_spending'].gap ?? -786;
 
+  const setActiveContext = useCopilotStore((s) => s.setActiveContext);
+  const simulatorSnapshot = useMemo(
+    () => calculateImpactSimulation(losReductionPct, vacancyReductionPct),
+    [losReductionPct, vacancyReductionPct],
+  );
+
+  useEffect(() => {
+    const topCountry = n?.['09_waste_risk'].top_country ?? 'South Korea';
+    const topIndex = n?.['09_waste_risk'].top_index ?? 7.74;
+    const topMoverCountry = n?.['03_elective'].top_mover_country ?? 'France';
+    const topMoverChange = n?.['03_elective'].top_mover_change ?? 22.5;
+
+    setActiveContext({
+      screenId: 'efficiency-levers',
+      screenTitle: 'Efficiency Levers',
+      boardQuestion: 'Board Question 3: How do we serve more patients without creating massive waste?',
+      activeFilters: {
+        incomeGroup: incomeFilter,
+        topLimit,
+        ...(countrySearch.trim() ? { search: countrySearch.trim() } : {}),
+      },
+      kpis: [
+        {
+          label: 'Top Waste-Risk Index',
+          value: topIndex.toFixed(2),
+          sublabel: `${topCountry} (17.8-day stay)`,
+          source: 'numbers.json (09_waste_risk)',
+        },
+        {
+          label: 'UK vs EU Per-Capita Spend',
+          value: formatCurrency(spendGap),
+          sublabel: `${formatCurrency(ukSpend)} vs ${formatCurrency(euSpend)}`,
+          source: 'numbers.json (04_spending)',
+        },
+        {
+          label: 'High-Income Waste Share',
+          value: '90%',
+          sublabel: '9 of Top 10 High-Income',
+          source: 'waste-risk-index.json',
+        },
+        {
+          label: 'Steepest Elective Surge',
+          value: `+${topMoverChange}w`,
+          sublabel: `${topMoverCountry} peak mover`,
+          source: 'numbers.json (03_elective)',
+        },
+      ],
+      metricsSummary: {
+        filtered_ranked_countries: filteredRanking.length,
+        top_waste_country: topCountry,
+        top_waste_index: topIndex,
+        uk_avg_spend: ukSpend,
+        eu_avg_spend: euSpend,
+        spend_gap: spendGap,
+        top_mover_country: topMoverCountry,
+        top_mover_change: topMoverChange,
+      },
+      sampleRows: filteredRanking.slice(0, 6).map((r) => ({
+        country_name: r.country_name,
+        income_group: r.income_group,
+        waste_risk_index: Number(r.waste_risk_index.toFixed(2)),
+      })),
+      simulator: simulatorSnapshot,
+    });
+  }, [
+    countrySearch,
+    euSpend,
+    filteredRanking,
+    formatCurrency,
+    incomeFilter,
+    n,
+    setActiveContext,
+    simulatorSnapshot,
+    spendGap,
+    topLimit,
+    ukSpend,
+  ]);
+
   return (
     <div className="space-y-6">
       {/* Compact Page Header with Title, Methodology & Filters on the Right */}
@@ -152,6 +236,7 @@ export function EfficiencyLeversPage() {
               Efficiency Levers
             </h1>
             <MethodologyPopover />
+            <AiCopilotButton />
           </div>
           <p className="max-w-2xl text-xs text-text-2 sm:text-sm">
             Board Question 3: How do we serve more patients without creating massive waste? High-income nations with extended hospital stays lead the Z-scored Waste-Risk Index.
@@ -241,6 +326,18 @@ export function EfficiencyLeversPage() {
         />
       </div>
 
+      {/* What-If Impact Simulator (2-Slider Operational & Sustainability Model) */}
+      <WhatIfImpactSimulator
+        losReductionPct={losReductionPct}
+        vacancyReductionPct={vacancyReductionPct}
+        onLosChange={setLosReductionPct}
+        onVacancyChange={setVacancyReductionPct}
+        onReset={() => {
+          setLosReductionPct(10);
+          setVacancyReductionPct(15);
+        }}
+      />
+
       {/* Row 1: Waste-Risk Index Ranking (8 cols) + Health Spend UK vs EU (4 cols) */}
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
         <CompassChartCard
@@ -303,7 +400,7 @@ export function EfficiencyLeversPage() {
         </CompassChartCard>
 
         <CompassChartCard
-          title="Per-Capita Health Spend: UK vs EU (2018–2024)"
+          title="Health Spend per Capita: UK vs EU"
           subtitle="Widening funding gap (-$786/person average) limits capacity expansion without waste elimination."
           height={360}
           loading={spendingQuery.isLoading}

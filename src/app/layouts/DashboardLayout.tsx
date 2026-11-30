@@ -7,6 +7,10 @@ import { Sidebar, type SidebarSection } from '@/components/shared/Sidebar';
 import { OfflineBanner } from '@/components/shared/StatusBanners';
 import { Topbar } from '@/components/shared/Topbar';
 import type { BreadcrumbItem } from '@/components/ui/Breadcrumbs';
+import {
+  AiBoardCopilotDrawer,
+  AiBoardCopilotLauncher,
+} from '@/features/compass/components/AiBoardCopilotDrawer';
 import { useGlobalShortcutListener, useShortcut } from '@/hooks/useShortcuts';
 import { useUiStore } from '@/lib/ui-store';
 
@@ -135,6 +139,8 @@ export function DashboardLayout({
         onAsyncSearch={onAsyncPaletteSearch}
       />
       <ShortcutsModal open={shortcutsModalOpen} onOpenChange={setShortcutsModalOpen} />
+      <AiBoardCopilotLauncher />
+      <AiBoardCopilotDrawer />
     </div>
   );
 }

@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   Area,
   AreaChart,
@@ -19,6 +19,7 @@ import { VIZ_COLORS } from '@/components/modules/Charts';
 import { Alert } from '@/components/ui/Alert';
 import { Badge } from '@/components/ui/Badge';
 import { SegmentedControl } from '@/components/ui/ToggleGroup';
+import { AiCopilotButton } from '../components/AiBoardCopilotDrawer';
 import {
   CompassChartCard,
   CompassStatCard,
@@ -33,6 +34,7 @@ import {
   useUkVsEuElectiveData,
 } from '../hooks/useCompassData';
 import { COMPASS_GLOSSARY } from '../schemas/compass.schema';
+import { useCopilotStore } from '../store/copilotStore';
 
 interface TooltipEntry {
   name?: string | number | undefined;
@@ -128,6 +130,72 @@ export function ShockRecoveryPage() {
   }, [countryIcuQuery.data, icuScope]);
 
   const n = numbersQuery.data;
+  const setActiveContext = useCopilotStore((s) => s.setActiveContext);
+
+  useEffect(() => {
+    const icuPeak = n?.['02_shock_recovery'].uk_icu_peak_val ?? 91.6;
+    const icuPeakQ = n?.['02_shock_recovery'].uk_icu_peak_quarter ?? '2021 Q1';
+    const edTrough = n?.['02_shock_recovery'].uk_ed_trough_val ?? 67.5;
+    const edTroughQ = n?.['02_shock_recovery'].uk_ed_trough_quarter ?? '2022 Q3';
+    const respVal = n?.['02_respiratory'].returned_val ?? 10.48;
+    const respBase = n?.['02_respiratory'].baseline_pct ?? 10.49;
+    const respQ = n?.['02_respiratory'].returned_quarter ?? '2023 Q1';
+
+    setActiveContext({
+      screenId: 'shock-recovery',
+      screenTitle: 'Shock & Recovery',
+      boardQuestion: 'Board Question 1: Where is capacity strain still the worst?',
+      activeFilters: {
+        phase: phaseFilter,
+        electiveView,
+        icuScope,
+      },
+      kpis: [
+        {
+          label: 'UK ICU Occupancy Peak',
+          value: `${icuPeak.toFixed(1)}%`,
+          sublabel: icuPeakQ,
+          source: 'numbers.json (02_shock_recovery)',
+        },
+        {
+          label: 'ED 4-Hour Performance Trough',
+          value: `${edTrough.toFixed(1)}%`,
+          sublabel: edTroughQ,
+          source: 'numbers.json (02_shock_recovery)',
+        },
+        {
+          label: 'UK vs EU Elective Wait (2024)',
+          value: '15.4 wks vs 11.5 wks EU',
+          sublabel: 'EU peaked at 19.4 wks',
+          source: 'uk-vs-eu-elective.json',
+        },
+        {
+          label: 'Respiratory Illness Return',
+          value: `${respVal.toFixed(2)}%`,
+          sublabel: `Baseline ${respBase}% (${respQ})`,
+          source: 'numbers.json (02_respiratory)',
+        },
+      ],
+      metricsSummary: {
+        filtered_quarters: filteredShock.length,
+        uk_icu_peak_val: icuPeak,
+        uk_icu_peak_quarter: icuPeakQ,
+        uk_ed_trough_val: edTrough,
+        uk_ed_trough_quarter: edTroughQ,
+        respiratory_returned_val: respVal,
+        respiratory_baseline_pct: respBase,
+        respiratory_returned_quarter: respQ,
+        biggest_shock_country: n?.['02_shock_recovery'].biggest_shock_country ?? 'Egypt',
+        biggest_shock_change: n?.['02_shock_recovery'].biggest_shock_change ?? 20.1,
+      },
+      sampleRows: filteredShock.slice(0, 6).map((r) => ({
+        year_quarter: r.year_quarter,
+        pandemic_phase: r.pandemic_phase,
+        icu_occupancy_pct: Number(r.icu_occupancy_pct.toFixed(1)),
+        ed_4hr_pct: Number(r.ed_4hr_pct.toFixed(1)),
+      })),
+    });
+  }, [electiveView, filteredShock, icuScope, n, phaseFilter, setActiveContext]);
 
   return (
     <div className="space-y-6">
@@ -143,6 +211,7 @@ export function ShockRecoveryPage() {
               Shock & Recovery
             </h1>
             <MethodologyPopover />
+            <AiCopilotButton />
           </div>
           <p className="max-w-2xl text-xs text-text-2 sm:text-sm">
             Board Question 1: Where is capacity strain still the worst? Acute care (ICU &amp; ED) and elective queues remain structurally strained even after respiratory illness normalized.
@@ -218,7 +287,7 @@ export function ShockRecoveryPage() {
       {/* Row 1: Main Acute Capacity Trajectory (8 cols) + UK Respiratory Illness (4 cols) */}
       <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
         <CompassChartCard
-          title="UK Acute Capacity Trajectory: ICU Peak & Post-Acute ED Trough"
+          title="UK Acute Trajectory: ICU Peak & ED Trough"
           subtitle="Quarterly ICU occupancy (%) vs ED 4-hour performance (%) across Pre, Acute, and Post-Pandemic phases."
           glossary={COMPASS_GLOSSARY.ed4Hour}
           height={310}
@@ -504,7 +573,7 @@ export function ShockRecoveryPage() {
         </CompassChartCard>
 
         <CompassChartCard
-          title="Acute ICU Occupancy Shock by Country (+pp vs Pre-Pandemic)"
+          title="Acute ICU Shock by Country (+pp)"
           subtitle="Biggest acute ICU jump led by Egypt (+20.1pp); highlights structural bed saturation across peers."
           glossary={COMPASS_GLOSSARY.icuOccupancy}
           height={300}

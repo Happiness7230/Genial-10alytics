@@ -456,7 +456,9 @@ function SidebarBody({
           {!rail ? (
             <div className="min-w-0 flex-1">
               <p className="truncate text-sm font-medium leading-5 text-text">{user?.name ?? 'Guest'}</p>
-              <p className="truncate text-xs leading-4 text-text-3">{user?.email ?? 'Not signed in'}</p>
+              <p className="truncate text-xs leading-4 text-text-3">
+                {user?.title ?? user?.email ?? 'Not signed in'}
+              </p>
             </div>
           ) : null}
         </div>

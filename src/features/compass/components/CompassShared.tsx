@@ -218,10 +218,10 @@ export function CompassChartCard({
       >
         <div className="min-w-0 flex-1 space-y-0.5">
           <div className="flex items-center gap-1.5">
-            <h2 className="text-sm font-semibold tracking-tight text-text truncate">{title}</h2>
+            <h2 className="text-sm font-semibold tracking-tight text-text leading-snug">{title}</h2>
             {glossary ? <GlossaryHint entry={glossary} /> : null}
           </div>
-          {subtitle ? <p className="text-xs text-text-3 truncate sm:text-caption">{subtitle}</p> : null}
+          {subtitle ? <p className="text-xs text-text-3 leading-normal sm:text-caption">{subtitle}</p> : null}
         </div>
 
         <div className="flex shrink-0 items-center gap-1.5">
