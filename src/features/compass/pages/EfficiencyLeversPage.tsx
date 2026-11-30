@@ -4,6 +4,7 @@ import {
   BarChart,
   CartesianGrid,
   Cell,
+  Legend,
   Line,
   LineChart,
   ResponsiveContainer,
@@ -12,7 +13,6 @@ import {
   YAxis,
 } from 'recharts';
 import { VIZ_COLORS } from '@/components/modules/Charts';
-import { PageHeader } from '@/components/shared/PageHeader';
 import { Alert } from '@/components/ui/Alert';
 import { SearchInput } from '@/components/ui/SearchInput';
 import { Select } from '@/components/ui/Select';
@@ -20,9 +20,8 @@ import { SegmentedControl } from '@/components/ui/ToggleGroup';
 import { useI18n } from '@/hooks/useI18n';
 import {
   CompassChartCard,
-  CompassScreenTabs,
   CompassStatCard,
-  MethodologyNote,
+  MethodologyPopover,
 } from '../components/CompassShared';
 import {
   useCancerTrendsData,
@@ -141,28 +140,27 @@ export function EfficiencyLeversPage() {
 
   return (
     <div className="space-y-6">
-      <PageHeader
-        title="Efficiency Levers"
-        description="Board Question 3: How do we serve more patients without creating massive waste? High-income nations with extended hospital stays lead the Z-scored Waste-Risk Index."
-        breadcrumbs={[
-          { label: 'Capacity Compass', to: '/compass/shock-recovery' },
-          { label: '3. Efficiency Levers' },
-        ]}
-        tabs={<CompassScreenTabs activeScreen="efficiency" />}
-      />
+      {/* Compact Page Header with Title, Methodology & Filters on the Right */}
+      <header className="flex flex-col gap-4 border-b border-border pb-4 lg:flex-row lg:items-center lg:justify-between">
+        <div className="space-y-1 min-w-0">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <h1
+              tabIndex={-1}
+              data-page-heading="true"
+              className="text-xl font-bold tracking-tight text-text focus:outline-none sm:text-2xl"
+            >
+              Efficiency Levers
+            </h1>
+            <MethodologyPopover />
+          </div>
+          <p className="max-w-2xl text-xs text-text-2 sm:text-sm">
+            Board Question 3: How do we serve more patients without creating massive waste? High-income nations with extended hospital stays lead the Z-scored Waste-Risk Index.
+          </p>
+        </div>
 
-      <MethodologyNote />
-
-      <Alert
-        tone="info"
-        title="Board Recommendation: Fix hospital discharge processes before buying 50 new beds"
-        description="Direct inventory/stock columns do not exist in the dataset, so the composite Waste-Risk Index Z-scores Length of Stay, Readmissions, ICU Occupancy, and Spend. South Korea (7.74 index, 17.8-day stay) tops the risk ranking—9 of the top 10 are high-income systems."
-      />
-
-      {/* Interactive Filter Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-surface px-4 py-3 shadow-e1">
-        <div className="flex flex-wrap items-center gap-3">
-          <div className="w-52">
+        {/* Compact Right-Aligned Page Filters */}
+        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+          <div className="w-44 sm:w-48">
             <SearchInput
               size="sm"
               placeholder="Filter country..."
@@ -170,7 +168,7 @@ export function EfficiencyLeversPage() {
               onImmediateChange={setCountrySearch}
             />
           </div>
-          <div className="w-48">
+          <div className="w-40 sm:w-44">
             <Select
               size="sm"
               aria-label="Filter by income group"
@@ -179,23 +177,30 @@ export function EfficiencyLeversPage() {
               options={incomeOptions}
             />
           </div>
+          <SegmentedControl
+            ariaLabel="Number of ranked countries"
+            size="sm"
+            value={topLimit}
+            onValueChange={setTopLimit}
+            options={[
+              { value: '10', label: 'Top 10' },
+              { value: '15', label: 'Top 15' },
+              { value: 'all', label: 'All' },
+            ]}
+          />
         </div>
+      </header>
 
-        <SegmentedControl
-          ariaLabel="Number of ranked countries"
-          size="sm"
-          value={topLimit}
-          onValueChange={setTopLimit}
-          options={[
-            { value: '10', label: 'Top 10' },
-            { value: '15', label: 'Top 15' },
-            { value: 'all', label: 'All' },
-          ]}
-        />
-      </div>
+      {/* Compact Board Recommendation */}
+      <Alert
+        tone="info"
+        className="py-2.5 px-3.5"
+        title="Board Recommendation: Fix hospital discharge processes before buying 50 new beds"
+        description="Direct inventory/stock columns do not exist in the dataset, so the composite Waste-Risk Index Z-scores Length of Stay, Readmissions, ICU Occupancy, and Spend. South Korea (7.74 index, 17.8-day stay) tops the risk ranking—9 of the top 10 are high-income systems."
+      />
 
-      {/* Stat Cards */}
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {/* 4 Equal-Height Stat Cards (4 cols on desktop, 2 on tablet, 1 on mobile) */}
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <CompassStatCard
           label="Top Waste-Risk Index"
           value={n ? n['09_waste_risk'].top_index.toFixed(2) : '7.74'}
@@ -206,14 +211,16 @@ export function EfficiencyLeversPage() {
         />
         <CompassStatCard
           label="UK vs EU Per-Capita Spend"
-          value={`${formatCurrency(ukSpend)} vs ${formatCurrency(euSpend)}`}
+          value={formatCurrency(spendGap)}
+          comparison={`${formatCurrency(ukSpend)} vs ${formatCurrency(euSpend)}`}
           sublabel={`Annual funding gap: ${formatCurrency(spendGap)} / person`}
           tone="warning"
           loading={numbersQuery.isLoading}
         />
         <CompassStatCard
           label="High-Income Waste Share"
-          value="9 of Top 10"
+          value="90%"
+          comparison="9 of Top 10 High-Income"
           sublabel="Japan (5.80) & Switzerland (4.44) follow S. Korea"
           tone="warning"
           glossary={COMPASS_GLOSSARY.zScore}
@@ -223,9 +230,10 @@ export function EfficiencyLeversPage() {
           label="Steepest Elective Surge"
           value={
             n
-              ? `${n['03_elective'].top_mover_country} +${n['03_elective'].top_mover_change}w`
-              : 'France +22.5w'
+              ? `+${n['03_elective'].top_mover_change}w`
+              : '+22.5w'
           }
+          comparison={n ? `${n['03_elective'].top_mover_country} peak mover` : 'France peak mover'}
           sublabel={`${n?.['03_elective'].countries_increased_4_to_8_weeks ?? 11} countries rose 4–8 weeks (2019→2021)`}
           tone="neutral"
           glossary={COMPASS_GLOSSARY.electiveWait}
@@ -233,8 +241,8 @@ export function EfficiencyLeversPage() {
         />
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-12">
-        {/* Horizontal Bar Chart: Waste-Risk Index Ranking */}
+      {/* Row 1: Waste-Risk Index Ranking (8 cols) + Health Spend UK vs EU (4 cols) */}
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
         <CompassChartCard
           title="Composite Waste-Risk Index Ranking (Z-Score)"
           subtitle="Combines Length of Stay, Readmissions, ICU Occupancy, and Spend. South Korea, Japan, and Switzerland top the ranking."
@@ -252,7 +260,7 @@ export function EfficiencyLeversPage() {
             { key: 'waste_risk_index', label: 'Waste-Risk Z-Score' },
           ]}
           tableRows={filteredRanking}
-          className="lg:col-span-7"
+          className="xl:col-span-8"
         >
           <ResponsiveContainer width="100%" height={360}>
             <BarChart
@@ -294,7 +302,6 @@ export function EfficiencyLeversPage() {
           </ResponsiveContainer>
         </CompassChartCard>
 
-        {/* Spending UK vs EU Chart */}
         <CompassChartCard
           title="Per-Capita Health Spend: UK vs EU (2018–2024)"
           subtitle="Widening funding gap (-$786/person average) limits capacity expansion without waste elimination."
@@ -315,7 +322,7 @@ export function EfficiencyLeversPage() {
             uk_spend: Math.round(r.uk_spend),
             eu_spend: Math.round(r.eu_spend),
           }))}
-          className="lg:col-span-5"
+          className="xl:col-span-4"
         >
           <ResponsiveContainer width="100%" height={360}>
             <LineChart
@@ -333,6 +340,12 @@ export function EfficiencyLeversPage() {
                 width={44}
               />
               <RechartsTooltip content={<EfficiencyTooltip prefix="$" />} />
+              <Legend
+                verticalAlign="top"
+                align="right"
+                iconType="circle"
+                wrapperStyle={{ fontSize: 12, paddingBottom: 8 }}
+              />
               <Line
                 type="monotone"
                 dataKey="eu_spend"
@@ -354,14 +367,18 @@ export function EfficiencyLeversPage() {
         </CompassChartCard>
       </div>
 
-      {/* Supporting Context: Cancer Incidence + Elective Top Movers */}
-      <div className="grid gap-6 lg:grid-cols-12">
+      {/* Row 2: Baseline Demand Context: Cancer Incidence (8 cols) + Elective Top Movers (4 cols) */}
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
         <CompassChartCard
           title="Baseline Demand Context: Cancer Incidence per 100k"
           subtitle="Illustrates why Z-scoring accounts for structural baseline differences across income tiers."
           glossary={COMPASS_GLOSSARY.zScore}
-          height={250}
+          height={280}
           loading={cancerQuery.isLoading}
+          error={cancerQuery.error ? 'Could not load cancer-incidence-trends.json' : undefined}
+          onRetry={() => {
+            void cancerQuery.refetch();
+          }}
           csvFilename="cancer-incidence-trends.csv"
           tableColumns={[
             { key: 'year', label: 'Year' },
@@ -373,14 +390,20 @@ export function EfficiencyLeversPage() {
             high: r.high ?? 0,
             low: r.low ?? 0,
           }))}
-          className="lg:col-span-6"
+          className="xl:col-span-8"
         >
-          <ResponsiveContainer width="100%" height={250}>
+          <ResponsiveContainer width="100%" height={280}>
             <LineChart data={cancerChartData} margin={{ top: 8, right: 16, left: 0, bottom: 0 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="var(--border-subtle)" vertical={false} />
               <XAxis dataKey="year" tick={{ fill: 'var(--text-3)', fontSize: 11 }} axisLine={false} tickLine={false} />
               <YAxis tick={{ fill: 'var(--text-3)', fontSize: 11 }} axisLine={false} tickLine={false} width={42} />
               <RechartsTooltip content={<EfficiencyTooltip suffix=" /100k" />} />
+              <Legend
+                verticalAlign="top"
+                align="right"
+                iconType="circle"
+                wrapperStyle={{ fontSize: 12, paddingBottom: 8 }}
+              />
               <Line type="monotone" dataKey="high" name="High income" stroke="var(--viz-1)" strokeWidth={2} />
               <Line type="monotone" dataKey="low" name="Low income" stroke="var(--viz-3)" strokeWidth={2} />
             </LineChart>
@@ -391,8 +414,12 @@ export function EfficiencyLeversPage() {
           title="Top Elective Backlog Movers (2019 → 2021)"
           subtitle="Countries experiencing the steepest elective surgical wait growth during the shock."
           glossary={COMPASS_GLOSSARY.electiveWait}
-          height={250}
+          height={280}
           loading={moversQuery.isLoading}
+          error={moversQuery.error ? 'Could not load elective-top-movers.json' : undefined}
+          onRetry={() => {
+            void moversQuery.refetch();
+          }}
           csvFilename="elective-top-movers.csv"
           tableColumns={[
             { key: 'country_name', label: 'Country' },
@@ -401,9 +428,9 @@ export function EfficiencyLeversPage() {
             { key: 'change', label: '+Weeks' },
           ]}
           tableRows={(moversQuery.data?.rows ?? []).slice(0, 8)}
-          className="lg:col-span-6"
+          className="xl:col-span-4"
         >
-          <ResponsiveContainer width="100%" height={250}>
+          <ResponsiveContainer width="100%" height={280}>
             <BarChart
               data={(moversQuery.data?.rows ?? []).slice(0, 8)}
               margin={{ top: 8, right: 12, left: 0, bottom: 0 }}

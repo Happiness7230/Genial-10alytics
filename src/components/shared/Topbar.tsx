@@ -103,7 +103,7 @@ export function Topbar({
     <header
       data-topbar="true"
       className={cn(
-        'surface-glass no-print sticky top-0 z-20 flex h-topbar shrink-0 items-center justify-between gap-3 px-4 transition-[border-color] duration-fast sm:px-6',
+        'surface-glass no-print sticky top-0 z-20 flex h-topbar shrink-0 items-center justify-between gap-3 px-6 lg:px-8 transition-[border-color] duration-fast',
         scrolled ? 'border-b border-border' : 'border-b border-transparent',
         className,
       )}

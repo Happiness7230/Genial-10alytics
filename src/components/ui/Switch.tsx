@@ -35,7 +35,7 @@ export function Switch({
   const isDisabled = disabled || pending;
 
   return (
-    <div className={cn('inline-flex items-start gap-2.5', className)}>
+    <div className={cn('inline-flex items-center gap-2.5', className)}>
       <RadixSwitch.Root
         id={controlId}
         checked={checked}
@@ -48,8 +48,7 @@ export function Switch({
         aria-busy={pending || undefined}
         name={name}
         className={cn(
-          'relative mt-0.5 inline-flex h-5 w-9 shrink-0 items-center rounded-full border border-transparent p-0.5 transition-colors duration-fast ease-out',
-          "before:absolute before:-inset-2.5 before:content-[''] sm:before:inset-0",
+          'relative inline-flex h-5 w-9 shrink-0 items-center rounded-full border border-transparent p-0.5 transition-colors duration-fast ease-out',
           'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--focus-ring)] focus-visible:ring-offset-2 focus-visible:ring-offset-surface',
           'disabled:cursor-not-allowed disabled:opacity-60',
           'bg-surface-3 data-[state=checked]:bg-brand',
@@ -73,12 +72,12 @@ export function Switch({
         <label
           htmlFor={controlId}
           className={cn(
-            'flex select-none flex-col gap-0.5 text-sm leading-tight',
+            'flex select-none flex-col gap-0.5 text-xs font-medium whitespace-nowrap',
             isDisabled ? 'cursor-not-allowed opacity-60' : 'cursor-pointer',
           )}
         >
           {label ? <span className="font-medium text-text">{label}</span> : null}
-          {description ? <span className="text-xs text-text-3">{description}</span> : null}
+          {description ? <span className="text-caption text-text-3">{description}</span> : null}
         </label>
       ) : null}
     </div>

@@ -5,6 +5,7 @@ import {
   Bar,
   BarChart,
   CartesianGrid,
+  Legend,
   Line,
   LineChart,
   ReferenceArea,
@@ -15,15 +16,13 @@ import {
   YAxis,
 } from 'recharts';
 import { VIZ_COLORS } from '@/components/modules/Charts';
-import { PageHeader } from '@/components/shared/PageHeader';
 import { Alert } from '@/components/ui/Alert';
 import { Badge } from '@/components/ui/Badge';
 import { SegmentedControl } from '@/components/ui/ToggleGroup';
 import {
   CompassChartCard,
-  CompassScreenTabs,
   CompassStatCard,
-  MethodologyNote,
+  MethodologyPopover,
 } from '../components/CompassShared';
 import {
   useCompassNumbers,
@@ -132,27 +131,26 @@ export function ShockRecoveryPage() {
 
   return (
     <div className="space-y-6">
-      <PageHeader
-        title="Shock & Recovery"
-        description="Board Question 1: Where is capacity strain still the worst? Acute care (ICU & ED) and elective queues remain structurally strained even after respiratory illness normalized."
-        breadcrumbs={[
-          { label: 'Capacity Compass', to: '/compass/shock-recovery' },
-          { label: '1. Shock & Recovery' },
-        ]}
-        tabs={<CompassScreenTabs activeScreen="shock" />}
-      />
+      {/* Compact Header: Title, Methodology & Short Description on Left; Filters on Right */}
+      <header className="flex flex-col gap-4 border-b border-border pb-4 lg:flex-row lg:items-center lg:justify-between">
+        <div className="space-y-1 min-w-0">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <h1
+              tabIndex={-1}
+              data-page-heading="true"
+              className="text-xl font-bold tracking-tight text-text focus:outline-none sm:text-2xl"
+            >
+              Shock & Recovery
+            </h1>
+            <MethodologyPopover />
+          </div>
+          <p className="max-w-2xl text-xs text-text-2 sm:text-sm">
+            Board Question 1: Where is capacity strain still the worst? Acute care (ICU &amp; ED) and elective queues remain structurally strained even after respiratory illness normalized.
+          </p>
+        </div>
 
-      <MethodologyNote />
-
-      <Alert
-        tone="warning"
-        title="Board Diagnosis: Structural failure to recover, not a passing viral wave"
-        description="UK ICU occupancy peaked at 91.6% (2021 Q1), ED 4-hour performance fell furthest after the acute phase to 67.5% (2022 Q3), and UK elective waits stalled at 15.4 weeks while the EU average recovered from 19.4 down to 11.5 weeks."
-      />
-
-      {/* Interactive Filter Strip */}
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-border bg-surface px-4 py-3 shadow-e1">
-        <div className="flex flex-wrap items-center gap-2">
+        {/* Compact Right-Aligned Page Filters */}
+        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
           <span className="text-xs font-medium text-text-2">Pandemic phase:</span>
           <SegmentedControl
             ariaLabel="Filter by pandemic phase"
@@ -166,14 +164,22 @@ export function ShockRecoveryPage() {
               { value: 'Post-Pandemic', label: 'Post-Pandemic' },
             ]}
           />
+          <Badge tone="neutral" className="font-mono text-caption">
+            Showing {filteredShock.length} quarters
+          </Badge>
         </div>
-        <Badge tone="neutral" className="font-mono text-caption">
-          Showing {filteredShock.length} quarters
-        </Badge>
-      </div>
+      </header>
 
-      {/* Stat Cards driven by exports/numbers.json */}
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {/* Compact Board Diagnosis */}
+      <Alert
+        tone="warning"
+        className="py-2.5 px-3.5"
+        title="Board Diagnosis: Structural failure to recover, not a passing viral wave"
+        description="UK ICU occupancy peaked at 91.6% (2021 Q1), ED 4-hour performance fell furthest after the acute phase to 67.5% (2022 Q3), and UK elective waits stalled at 15.4 weeks while the EU average recovered from 19.4 down to 11.5 weeks."
+      />
+
+      {/* 4 Equal-Height Stat Cards (4 cols on desktop, 2 on tablet, 1 on mobile) */}
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <CompassStatCard
           label="UK ICU Occupancy Peak"
           value={n ? `${n['02_shock_recovery'].uk_icu_peak_val.toFixed(1)}%` : '91.6%'}
@@ -192,8 +198,9 @@ export function ShockRecoveryPage() {
         />
         <CompassStatCard
           label="UK vs EU Elective Wait (2024)"
-          value="15.4 vs 11.5 wks"
-          sublabel="UK rose 7.8→15.4w; EU peaked 19.3→11.5w"
+          value="15.4 wks"
+          comparison="vs 11.5 wks EU"
+          sublabel="UK rose 7.8→15.4w; EU peaked 19.4→11.5w"
           tone="warning"
           glossary={COMPASS_GLOSSARY.electiveWait}
           loading={ukEuElectiveQuery.isLoading}
@@ -208,8 +215,8 @@ export function ShockRecoveryPage() {
         />
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-12">
-        {/* Main Line Chart: ICU Spike followed by ED Trough */}
+      {/* Row 1: Main Acute Capacity Trajectory (8 cols) + UK Respiratory Illness (4 cols) */}
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
         <CompassChartCard
           title="UK Acute Capacity Trajectory: ICU Peak & Post-Acute ED Trough"
           subtitle="Quarterly ICU occupancy (%) vs ED 4-hour performance (%) across Pre, Acute, and Post-Pandemic phases."
@@ -233,7 +240,7 @@ export function ShockRecoveryPage() {
             icu_occupancy_pct: Number(r.icu_occupancy_pct.toFixed(1)),
             ed_4hr_pct: Number(r.ed_4hr_pct.toFixed(1)),
           }))}
-          className="lg:col-span-8"
+          className="xl:col-span-8"
         >
           <ResponsiveContainer width="100%" height={310}>
             <LineChart data={filteredShock} margin={{ top: 10, right: 16, left: 0, bottom: 0 }}>
@@ -261,6 +268,12 @@ export function ShockRecoveryPage() {
                 width={42}
               />
               <RechartsTooltip content={<ShockTooltip unit="%" />} />
+              <Legend
+                verticalAlign="top"
+                align="right"
+                iconType="circle"
+                wrapperStyle={{ fontSize: 12, paddingBottom: 8 }}
+              />
               <ReferenceLine
                 y={91.6}
                 stroke="var(--danger-solid)"
@@ -288,7 +301,6 @@ export function ShockRecoveryPage() {
           </ResponsiveContainer>
         </CompassChartCard>
 
-        {/* Small Chart: Respiratory Illness Return to Baseline */}
         <CompassChartCard
           title="UK Respiratory Illness vs Baseline"
           subtitle="Spiked to 12.6% in 2021 Q1, then returned cleanly to 10.49% baseline in 2023 Q1."
@@ -310,7 +322,7 @@ export function ShockRecoveryPage() {
             pandemic_phase: r.pandemic_phase,
             respiratory_illness_pct: Number(r.respiratory_illness_pct.toFixed(2)),
           }))}
-          className="lg:col-span-4"
+          className="xl:col-span-4"
         >
           <ResponsiveContainer width="100%" height={310}>
             <AreaChart data={filteredRespiratory} margin={{ top: 10, right: 12, left: 0, bottom: 0 }}>
@@ -330,6 +342,12 @@ export function ShockRecoveryPage() {
                 width={40}
               />
               <RechartsTooltip content={<ShockTooltip unit="%" />} />
+              <Legend
+                verticalAlign="top"
+                align="right"
+                iconType="circle"
+                wrapperStyle={{ fontSize: 12, paddingBottom: 8 }}
+              />
               <ReferenceLine
                 y={respiratoryQuery.data?.baseline ?? 10.49}
                 stroke="var(--success-solid)"
@@ -349,8 +367,8 @@ export function ShockRecoveryPage() {
         </CompassChartCard>
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-12">
-        {/* UK vs EU / Nordics Elective Chart */}
+      {/* Row 2: UK vs EU / Nordics Elective (8 cols) + ICU Occupancy Shock by Country (4 cols) */}
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
         <CompassChartCard
           title={
             electiveView === 'uk-eu'
@@ -359,12 +377,24 @@ export function ShockRecoveryPage() {
           }
           subtitle={
             electiveView === 'uk-eu'
-              ? 'EU average spiked to 19.4 weeks and recovered to 11.5 weeks; UK rose from 7.8 to 15.4 weeks.'
+              ? 'EU average peaked to 19.4 weeks and recovered to 11.5 weeks; UK rose from 7.8 to 15.4 weeks.'
               : 'Quarterly elective wait decline across European peers from 2021 Q4 onward.'
           }
           glossary={COMPASS_GLOSSARY.electiveWait}
-          height={290}
+          height={300}
           loading={electiveView === 'uk-eu' ? ukEuElectiveQuery.isLoading : nordicsQuery.isLoading}
+          error={
+            electiveView === 'uk-eu'
+              ? (ukEuElectiveQuery.error ? 'Could not load uk-vs-eu-elective.json' : undefined)
+              : (nordicsQuery.error ? 'Could not load nordics-recovery.json' : undefined)
+          }
+          onRetry={() => {
+            if (electiveView === 'uk-eu') {
+              void ukEuElectiveQuery.refetch();
+            } else {
+              void nordicsQuery.refetch();
+            }
+          }}
           csvFilename="elective-waits-comparison.csv"
           tableColumns={
             electiveView === 'uk-eu'
@@ -403,9 +433,9 @@ export function ShockRecoveryPage() {
               ]}
             />
           }
-          className="lg:col-span-6"
+          className="xl:col-span-8"
         >
-          <ResponsiveContainer width="100%" height={290}>
+          <ResponsiveContainer width="100%" height={300}>
             {electiveView === 'uk-eu' ? (
               <LineChart
                 data={ukEuElectiveQuery.data?.rows ?? []}
@@ -422,6 +452,12 @@ export function ShockRecoveryPage() {
                   width={36}
                 />
                 <RechartsTooltip content={<ShockTooltip unit=" wks" />} />
+                <Legend
+                  verticalAlign="top"
+                  align="right"
+                  iconType="circle"
+                  wrapperStyle={{ fontSize: 12, paddingBottom: 8 }}
+                />
                 <Line
                   type="monotone"
                   dataKey="uk_waits"
@@ -451,6 +487,12 @@ export function ShockRecoveryPage() {
                   width={36}
                 />
                 <RechartsTooltip content={<ShockTooltip unit=" wks" />} />
+                <Legend
+                  verticalAlign="top"
+                  align="right"
+                  iconType="circle"
+                  wrapperStyle={{ fontSize: 12, paddingBottom: 8 }}
+                />
                 <Line type="monotone" dataKey="Germany" stroke="var(--viz-1)" strokeWidth={2} dot={false} />
                 <Line type="monotone" dataKey="Denmark" stroke="var(--viz-2)" strokeWidth={2} dot={false} />
                 <Line type="monotone" dataKey="Sweden" stroke="var(--viz-3)" strokeWidth={2} dot={false} />
@@ -461,13 +503,16 @@ export function ShockRecoveryPage() {
           </ResponsiveContainer>
         </CompassChartCard>
 
-        {/* Cross-Country ICU Shock Comparison */}
         <CompassChartCard
           title="Acute ICU Occupancy Shock by Country (+pp vs Pre-Pandemic)"
           subtitle="Biggest acute ICU jump led by Egypt (+20.1pp); highlights structural bed saturation across peers."
           glossary={COMPASS_GLOSSARY.icuOccupancy}
-          height={290}
+          height={300}
           loading={countryIcuQuery.isLoading}
+          error={countryIcuQuery.error ? 'Could not load country-icu-shock.json' : undefined}
+          onRetry={() => {
+            void countryIcuQuery.refetch();
+          }}
           csvFilename="country-icu-shock.csv"
           tableColumns={[
             { key: 'country_name', label: 'Country' },
@@ -493,9 +538,9 @@ export function ShockRecoveryPage() {
               ]}
             />
           }
-          className="lg:col-span-6"
+          className="xl:col-span-4"
         >
-          <ResponsiveContainer width="100%" height={290}>
+          <ResponsiveContainer width="100%" height={300}>
             <BarChart
               data={icuComparisonRows}
               layout="vertical"

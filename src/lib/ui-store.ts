@@ -14,6 +14,8 @@ export interface NotificationItem {
   createdAt: string;
   read: boolean;
   href?: string | undefined;
+  category?: 'security' | 'system' | 'analytics' | 'workflow' | 'billing' | undefined;
+  severity?: 'critical' | 'warning' | 'info' | 'success' | undefined;
 }
 
 const DEFAULT_WORKSPACES: WorkspaceSummary[] = [
@@ -29,6 +31,8 @@ const DEFAULT_NOTIFICATIONS: NotificationItem[] = [
     createdAt: '2026-11-28T06:10:00Z',
     read: false,
     href: '/compass/efficiency-levers',
+    category: 'security',
+    severity: 'warning',
   },
   {
     id: 'n-2',
@@ -37,6 +41,28 @@ const DEFAULT_NOTIFICATIONS: NotificationItem[] = [
     createdAt: '2026-11-27T18:00:00Z',
     read: true,
     href: '/compass/shock-recovery',
+    category: 'system',
+    severity: 'info',
+  },
+  {
+    id: 'n-3',
+    title: 'Weekly telemetry digest ready',
+    description: 'Regional inpatient bed occupancy averaged 84.2% across acute care networks.',
+    createdAt: '2026-11-26T14:30:00Z',
+    read: true,
+    href: '/dashboard',
+    category: 'analytics',
+    severity: 'info',
+  },
+  {
+    id: 'n-4',
+    title: 'Production API key rotated',
+    description: 'Production webhook signing secret was rotated by Ada Lovelace.',
+    createdAt: '2026-11-25T09:15:00Z',
+    read: true,
+    href: '/settings/api-keys',
+    category: 'security',
+    severity: 'critical',
   },
 ];
 
@@ -56,7 +82,10 @@ export interface UiState {
   setActiveWorkspace: (workspaceId: string) => void;
   addWorkspace: (workspace: WorkspaceSummary) => void;
   markNotificationRead: (id: string) => void;
+  markNotificationUnread: (id: string) => void;
   markAllNotificationsRead: () => void;
+  deleteNotification: (id: string) => void;
+  clearAllNotifications: () => void;
   resetUiState: () => void;
 }
 
@@ -97,10 +126,23 @@ export const useUiStore = create<UiState>((set) => ({
       notifications: state.notifications.map((n) => (n.id === id ? { ...n, read: true } : n)),
     }));
   },
+  markNotificationUnread: (id) => {
+    set((state) => ({
+      notifications: state.notifications.map((n) => (n.id === id ? { ...n, read: false } : n)),
+    }));
+  },
   markAllNotificationsRead: () => {
     set((state) => ({
       notifications: state.notifications.map((n) => ({ ...n, read: true })),
     }));
+  },
+  deleteNotification: (id) => {
+    set((state) => ({
+      notifications: state.notifications.filter((n) => n.id !== id),
+    }));
+  },
+  clearAllNotifications: () => {
+    set({ notifications: [] });
   },
   resetUiState: () => {
     set({

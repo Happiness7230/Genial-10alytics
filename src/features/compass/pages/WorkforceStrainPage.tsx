@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import {
   CartesianGrid,
+  Legend,
   Line,
   LineChart,
   ReferenceLine,
@@ -13,15 +14,13 @@ import {
   ZAxis,
 } from 'recharts';
 import { VIZ_COLORS } from '@/components/modules/Charts';
-import { PageHeader } from '@/components/shared/PageHeader';
 import { Alert } from '@/components/ui/Alert';
 import { Select } from '@/components/ui/Select';
 import { Switch } from '@/components/ui/Switch';
 import {
   CompassChartCard,
-  CompassScreenTabs,
   CompassStatCard,
-  MethodologyNote,
+  MethodologyPopover,
 } from '../components/CompassShared';
 import {
   useBurnoutTrendData,
@@ -199,28 +198,27 @@ export function WorkforceStrainPage() {
 
   return (
     <div className="space-y-6">
-      <PageHeader
-        title="Workforce Strain"
-        description="Board Question 2: Should we spend on hiring, or is our staff burnt out? Vacancies and burnout show a strong 0.58 correlation across 1,484 observations."
-        breadcrumbs={[
-          { label: 'Capacity Compass', to: '/compass/shock-recovery' },
-          { label: '2. Workforce Strain' },
-        ]}
-        tabs={<CompassScreenTabs activeScreen="workforce" />}
-      />
+      {/* Compact Page Header with Title, Methodology & Filters on the Right */}
+      <header className="flex flex-col gap-4 border-b border-border pb-4 lg:flex-row lg:items-center lg:justify-between">
+        <div className="space-y-1 min-w-0">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <h1
+              tabIndex={-1}
+              data-page-heading="true"
+              className="text-xl font-bold tracking-tight text-text focus:outline-none sm:text-2xl"
+            >
+              Workforce Strain
+            </h1>
+            <MethodologyPopover />
+          </div>
+          <p className="max-w-2xl text-xs text-text-2 sm:text-sm">
+            Board Question 2: Should we spend on hiring, or is our staff burnt out? Vacancies and burnout show a strong 0.58 correlation across 1,484 observations.
+          </p>
+        </div>
 
-      <MethodologyNote />
-
-      <Alert
-        tone="info"
-        title="Board Recommendation: Invest in retention, not just recruitment"
-        description="Because vacancy rates and staff burnout move together (r = 0.58), spending millions on international hiring alone will not stop burnout-driven turnover unless the underlying retention & vacancy gap is closed."
-      />
-
-      {/* Filter Bar */}
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-xl border border-border bg-surface px-4 py-3 shadow-e1">
-        <div className="flex flex-wrap items-center gap-3">
-          <div className="w-48">
+        {/* Compact Right-Aligned Page Filters */}
+        <div className="flex flex-wrap items-center gap-3 shrink-0">
+          <div className="w-40 sm:w-44">
             <Select
               size="sm"
               aria-label="Filter by income group"
@@ -229,7 +227,7 @@ export function WorkforceStrainPage() {
               options={incomeOptions}
             />
           </div>
-          <div className="w-44">
+          <div className="w-36 sm:w-40">
             <Select
               size="sm"
               aria-label="Filter by survey year"
@@ -238,22 +236,30 @@ export function WorkforceStrainPage() {
               options={yearOptions}
             />
           </div>
+          <Switch
+            label="Highlight UK (GBR)"
+            checked={highlightGbr}
+            onCheckedChange={setHighlightGbr}
+          />
         </div>
+      </header>
 
-        <Switch
-          label="Highlight UK (GBR)"
-          checked={highlightGbr}
-          onCheckedChange={setHighlightGbr}
-        />
-      </div>
+      {/* Compact Board Recommendation */}
+      <Alert
+        tone="info"
+        className="py-2.5 px-3.5"
+        title="Board Recommendation: Invest in retention, not just recruitment"
+        description="Because vacancy rates and staff burnout move together (r = 0.58), spending millions on international hiring alone will not stop burnout-driven turnover unless the underlying retention & vacancy gap is closed."
+      />
 
-      {/* Stat Cards */}
-      <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+      {/* 4 Equal-Height Stat Cards (4 cols on desktop, 2 on tablet, 1 on mobile) */}
+      <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <CompassStatCard
           label="Vacancy & Burnout Correlation"
           value={n ? n['05_workforce'].vacancy_burnout_corr.toFixed(2) : '0.58'}
           sublabel={`Across ${scatterQuery.data?.points.length.toLocaleString() ?? '1,484'} region-year observations`}
           tone="warning"
+          statusText="Evidence"
           glossary={COMPASS_GLOSSARY.vacancyRate}
           loading={numbersQuery.isLoading}
         />
@@ -270,6 +276,7 @@ export function WorkforceStrainPage() {
           value={summaryStats.avgVacancy}
           sublabel={`${filteredPoints.length.toLocaleString()} matching observations`}
           tone="neutral"
+          statusText="Average"
           glossary={COMPASS_GLOSSARY.vacancyRate}
           loading={scatterQuery.isLoading}
         />
@@ -278,18 +285,19 @@ export function WorkforceStrainPage() {
           value={summaryStats.avgBurnout}
           sublabel="Higher score = greater exhaustion"
           tone="neutral"
+          statusText="Index"
           glossary={COMPASS_GLOSSARY.burnoutIndex}
           loading={scatterQuery.isLoading}
         />
       </div>
 
-      <div className="grid gap-6 lg:grid-cols-12">
-        {/* Scatter Plot */}
+      {/* Charts Grid: Scatter Plot (8 cols) + Burnout Trend (4 cols) */}
+      <div className="grid grid-cols-1 gap-6 xl:grid-cols-12">
         <CompassChartCard
           title="Staff Vacancy Rate (%) vs Burnout Index (r = 0.58)"
           subtitle="Each point is one region-year survey observation. Higher vacancy gaps correspond directly to higher burnout."
           glossary={COMPASS_GLOSSARY.vacancyRate}
-          height={330}
+          height={340}
           loading={scatterQuery.isLoading}
           error={scatterQuery.error ? 'Could not load workforce-scatter.json' : undefined}
           onRetry={() => {
@@ -304,9 +312,9 @@ export function WorkforceStrainPage() {
             { key: 'burnout_index', label: 'Burnout Index' },
           ]}
           tableRows={filteredPoints.slice(0, 150)}
-          className="lg:col-span-7"
+          className="xl:col-span-8"
         >
-          <ResponsiveContainer width="100%" height={330}>
+          <ResponsiveContainer width="100%" height={340}>
             <ScatterChart margin={{ top: 10, right: 16, left: 0, bottom: 8 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="var(--border-subtle)" />
               <XAxis
@@ -330,6 +338,12 @@ export function WorkforceStrainPage() {
               />
               <ZAxis range={[22, 22]} />
               <RechartsTooltip content={<WorkforceScatterTooltip />} />
+              <Legend
+                verticalAlign="top"
+                align="right"
+                iconType="circle"
+                wrapperStyle={{ fontSize: 12, paddingBottom: 8 }}
+              />
               <Scatter
                 name="Peer Regions"
                 data={peerPoints}
@@ -350,12 +364,11 @@ export function WorkforceStrainPage() {
           </ResponsiveContainer>
         </CompassChartCard>
 
-        {/* Burnout Trend Line Chart */}
         <CompassChartCard
           title="Burnout Index Over Time: UK vs Other High Income"
           subtitle="UK burnout peaked in 2022 at 74.1 and remains structurally elevated above high-income peers."
           glossary={COMPASS_GLOSSARY.burnoutIndex}
-          height={330}
+          height={340}
           loading={trendQuery.isLoading}
           error={trendQuery.error ? 'Could not load burnout-trend.json' : undefined}
           onRetry={() => {
@@ -372,9 +385,9 @@ export function WorkforceStrainPage() {
             uk: r.uk ?? 0,
             peer: r.peer ?? 0,
           }))}
-          className="lg:col-span-5"
+          className="xl:col-span-4"
         >
-          <ResponsiveContainer width="100%" height={330}>
+          <ResponsiveContainer width="100%" height={340}>
             <LineChart data={burnoutChartData} margin={{ top: 10, right: 16, left: 0, bottom: 8 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="var(--border-subtle)" vertical={false} />
               <XAxis
@@ -391,6 +404,12 @@ export function WorkforceStrainPage() {
                 width={38}
               />
               <RechartsTooltip content={<BurnoutLineTooltip />} />
+              <Legend
+                verticalAlign="top"
+                align="right"
+                iconType="circle"
+                wrapperStyle={{ fontSize: 12, paddingBottom: 8 }}
+              />
               <ReferenceLine y={74.1} stroke="var(--danger-solid)" strokeDasharray="3 3" />
               <Line
                 type="monotone"

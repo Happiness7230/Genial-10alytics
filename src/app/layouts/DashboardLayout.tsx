@@ -121,7 +121,7 @@ export function DashboardLayout({
           }}
           className={cn_main(mobileTabs.length > 0)}
         >
-          <div className="mx-auto max-w-content px-4 py-6 sm:px-6 lg:px-8">
+          <div className="mx-auto w-full max-w-[1600px] px-6 py-6 lg:px-8">
             {children ?? <Outlet />}
           </div>
         </main>

@@ -92,17 +92,26 @@ export const router = createBrowserRouter([
       { index: true, element: <Navigate to="/compass/shock-recovery" replace /> },
       {
         path: 'compass/shock-recovery',
-        handle: { title: '1. Shock & Recovery' } satisfies RouteHandle,
+        handle: {
+          title: 'Shock & Recovery',
+          breadcrumbs: [{ label: 'Capacity Compass', to: '/compass/shock-recovery' }, { label: 'Shock & Recovery' }],
+        } satisfies RouteHandle,
         element: <LazyRoute><ShockRecoveryPage /></LazyRoute>,
       },
       {
         path: 'compass/workforce-strain',
-        handle: { title: '2. Workforce Strain' } satisfies RouteHandle,
+        handle: {
+          title: 'Workforce Strain',
+          breadcrumbs: [{ label: 'Capacity Compass', to: '/compass/shock-recovery' }, { label: 'Workforce Strain' }],
+        } satisfies RouteHandle,
         element: <LazyRoute><WorkforceStrainPage /></LazyRoute>,
       },
       {
         path: 'compass/efficiency-levers',
-        handle: { title: '3. Efficiency Levers' } satisfies RouteHandle,
+        handle: {
+          title: 'Efficiency Levers',
+          breadcrumbs: [{ label: 'Capacity Compass', to: '/compass/shock-recovery' }, { label: 'Efficiency Levers' }],
+        } satisfies RouteHandle,
         element: <LazyRoute><EfficiencyLeversPage /></LazyRoute>,
       },
       {

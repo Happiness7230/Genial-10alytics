@@ -11,7 +11,7 @@ const ReactQueryDevtools = lazy(() =>
 
 export function QueryProvider({ children }: { children: ReactNode }) {
   const [client] = useState(() => createAppQueryClient());
-  const isDev = getEnv().VITE_APP_ENV === 'development';
+  const isDev = !import.meta.env.PROD && getEnv().VITE_APP_ENV === 'development';
 
   return (
     <QueryClientProvider client={client}>

@@ -109,7 +109,7 @@ export function AppShell({
   const sections = useMemo<SidebarSection[]>(
     () => [
       {
-        id: 'compass',
+        id: 'dashboards',
         label: t('nav.compass'),
         items: [
           {
@@ -134,8 +134,8 @@ export function AppShell({
         ],
       },
       {
-        id: 'overview',
-        label: t('nav.overview'),
+        id: 'workspace',
+        label: 'Workspace',
         items: [
           {
             id: 'inbox',
@@ -150,11 +150,18 @@ export function AppShell({
             to: '/notifications',
             icon: <Bell className="h-4 w-4" />,
           },
+          {
+            id: 'files',
+            label: t('nav.files'),
+            to: '/files',
+            permission: 'files:manage',
+            icon: <FolderOpen className="h-4 w-4" />,
+          },
         ],
       },
       {
-        id: 'workspace',
-        label: 'Workspace',
+        id: 'admin',
+        label: 'Administration',
         items: [
           {
             id: 'users',
@@ -171,19 +178,6 @@ export function AppShell({
             permission: 'team:manage',
             icon: <Shield className="h-4 w-4" />,
           },
-          {
-            id: 'files',
-            label: t('nav.files'),
-            to: '/files',
-            permission: 'files:manage',
-            icon: <FolderOpen className="h-4 w-4" />,
-          },
-        ],
-      },
-      {
-        id: 'admin',
-        label: 'Platform',
-        items: [
           {
             id: 'audit-log',
             label: t('nav.auditLog'),

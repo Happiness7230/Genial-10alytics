@@ -139,32 +139,35 @@ function SidebarBody({
 
   return (
     <div className="flex h-full flex-col bg-surface text-text">
-      {/* Workspace switcher header */}
-      <div className="flex h-14 shrink-0 items-center justify-between gap-2 border-b border-border px-3 md:h-16">
+      {/* Workspace switcher header — h-16 = 64px per spec */}
+      <div className="flex h-16 shrink-0 items-center justify-between gap-1 border-b border-border px-3">
         <Popover.Root open={wsOpen} onOpenChange={setWsOpen}>
           <Popover.Trigger asChild>
             <button
               type="button"
               aria-label="Switch workspace"
               className={cn(
-                'flex min-w-0 flex-1 items-center gap-2.5 rounded-md px-2 py-1.5 text-start transition-colors hover:bg-overlay-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--focus-ring)]',
+                'flex min-w-0 flex-1 items-center gap-3 rounded-lg p-1 text-start transition-colors hover:bg-overlay-hover focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--focus-ring)]',
                 rail && 'justify-center px-0',
               )}
             >
-              <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-brand text-xs font-semibold text-brand-foreground">
+              {/* Logo 32×32 */}
+              <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-lg bg-brand text-xs font-bold text-brand-foreground shadow-xs">
                 {activeWorkspace?.name.slice(0, 1).toUpperCase() ?? 'G'}
               </span>
               {!rail ? (
                 <>
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-sm font-semibold text-text">
+                    {/* 14px semibold lh-20px */}
+                    <span className="block truncate text-sm font-semibold leading-5 text-text" title={activeWorkspace?.name}>
                       {activeWorkspace?.name ?? 'Genial'}
                     </span>
-                    <span className="block truncate text-caption capitalize text-text-3">
+                    {/* 12px muted lh-16px */}
+                    <span className="block truncate text-xs leading-4 capitalize text-text-3">
                       {activeWorkspace?.plan ?? 'pro'} plan
                     </span>
                   </span>
-                  <ChevronsUpDown className="h-3.5 w-3.5 shrink-0 text-text-3" aria-hidden="true" />
+                  <ChevronsUpDown className="h-4 w-4 shrink-0 text-text-3" aria-hidden="true" />
                 </>
               ) : null}
             </button>
@@ -242,12 +245,13 @@ function SidebarBody({
         </Popover.Root>
 
         {!rail ? (
+          /* Collapse button: 28×28, icon 16px, 4px gap from switcher button */
           <Tooltip content="Collapse sidebar" shortcut="[">
             <button
               type="button"
               aria-label="Collapse sidebar"
               onClick={toggleSidebar}
-              className="hidden h-7 w-7 shrink-0 items-center justify-center rounded-md text-text-3 hover:bg-overlay-hover hover:text-text lg:inline-flex"
+              className="hidden h-7 w-7 shrink-0 items-center justify-center rounded-lg text-text-3 hover:bg-overlay-hover hover:text-text lg:inline-flex"
             >
               <PanelLeftClose className="h-4 w-4" />
             </button>
@@ -255,16 +259,17 @@ function SidebarBody({
         ) : null}
       </div>
 
-      {/* Navigation Sections */}
+      {/* Navigation Sections — px-3 py-4, sections spaced with mt-6 (24px) after first */}
       <nav
         ref={navRef}
         aria-label="Sidebar"
-        className="flex-1 space-y-5 overflow-y-auto px-2.5 py-4"
+        className="flex-1 overflow-y-auto px-3 py-4"
       >
-        {filteredSections.map((section) => (
-          <div key={section.id} className="space-y-1">
+        {filteredSections.map((section, idx) => (
+          <div key={section.id} className={idx === 0 ? 'mb-1' : 'mt-6 mb-1'}>
             {!rail ? (
-              <p className="px-2.5 pb-1 text-[11px] font-semibold uppercase tracking-[0.04em] text-text-3">
+              /* Section label: 11px, semibold, uppercase, tracking 0.06em, pl-3 pb-2 */
+              <p className="pl-3 pb-2 text-[11px] font-semibold uppercase tracking-[0.06em] text-text-3">
                 {section.label}
               </p>
             ) : null}
@@ -290,26 +295,31 @@ function SidebarBody({
                       schedulePrefetch(item.to);
                     }}
                     className={cn(
-                      'group relative flex h-8 items-center gap-2.5 rounded-md px-2.5 text-sm font-medium transition-colors duration-fast data-[density=comfortable]:h-9',
+                      /* h-9=36px, px-3=12px, gap-3=12px, rounded-lg=8px per spec */
+                      'group relative flex h-9 items-center gap-3 rounded-lg px-3 text-sm font-medium transition-colors duration-fast',
                       'focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--focus-ring)]',
                       rail && 'justify-center px-0',
-                      isActive ? 'bg-surface-3 text-text' : 'text-text-2 hover:bg-overlay-hover hover:text-text',
+                      isActive
+                        ? 'bg-brand-subtle text-brand-text font-semibold'
+                        : 'text-text-2 hover:bg-overlay-hover hover:text-text',
                     )}
                   >
                     {isActive ? (
+                      /* Active bar: 3px wide on the left, inset 8px top/bottom */
                       <m.span
                         layoutId={`sidebar-active-${indicatorId}`}
                         transition={SPRING.layout}
                         aria-hidden="true"
-                        className="absolute start-0 top-1.5 bottom-1.5 w-0.5 rounded-full bg-brand"
+                        className="absolute left-0 top-2 bottom-2 w-[3px] rounded-full bg-brand"
                       />
                     ) : null}
 
+                    {/* Icon: 18px per spec; force SVG to 18px */}
                     <span
                       aria-hidden="true"
                       className={cn(
-                        'inline-flex h-4 w-4 shrink-0 items-center justify-center',
-                        isActive ? 'text-brand-text' : 'text-text-3 group-hover:text-text-2',
+                        'inline-flex h-[18px] w-[18px] shrink-0 items-center justify-center [&_svg]:h-[18px] [&_svg]:w-[18px]',
+                        isActive ? 'text-brand' : 'text-text-3 group-hover:text-text-2',
                       )}
                     >
                       {item.icon}
@@ -317,8 +327,10 @@ function SidebarBody({
 
                     {!rail ? (
                       <>
-                        <span className="min-w-0 flex-1 truncate">{item.label}</span>
+                        {/* Label: 14px medium lh-20px */}
+                        <span className="min-w-0 flex-1 truncate text-sm leading-5">{item.label}</span>
                         {item.badge !== undefined ? (
+                          /* Badge: h-5 min-w-5 text-[11px] right-aligned */
                           <Badge tone="neutral" size="sm">
                             {item.badge}
                           </Badge>
@@ -368,7 +380,7 @@ function SidebarBody({
                     </div>
 
                     {!rail && hasChildren && groupExpanded && item.children ? (
-                      <ul className="mt-0.5 space-y-0.5 border-s border-border ms-4 ps-2.5">
+                      <ul className="mt-1 space-y-0.5 border-s border-border ms-4 ps-3">
                         {item.children
                           .filter((sub) => !sub.permission || can(sub.permission))
                           .map((sub) => (
@@ -378,9 +390,9 @@ function SidebarBody({
                                 onClick={onNavigate}
                                 className={({ isActive: subActive }) =>
                                   cn(
-                                    'flex h-7 items-center justify-between rounded-sm px-2 text-xs transition-colors',
+                                    'flex h-8 items-center justify-between rounded-md px-2.5 text-xs transition-colors',
                                     subActive
-                                      ? 'bg-surface-3 font-medium text-text'
+                                      ? 'bg-surface-2 font-semibold text-text'
                                       : 'text-text-3 hover:bg-overlay-hover hover:text-text',
                                   )
                                 }
@@ -404,32 +416,47 @@ function SidebarBody({
         ))}
       </nav>
 
-      {/* Bottom expand toggle (in rail mode) + User Card */}
-      <div className="shrink-0 space-y-2 border-t border-border p-2.5">
+      {/* Pinned Footer: Status + User Profile */}
+      <div className="shrink-0 space-y-2 border-t border-border px-3 py-3 bg-surface">
+        {!rail ? (
+          /* Capacity Sync: py-2 px-3, 12px text, green dot, value right-aligned */
+          <div className="flex items-center justify-between rounded-lg px-3 py-2 text-xs text-text-2">
+            <span className="flex items-center gap-2">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
+              </span>
+              <span className="text-xs font-medium text-text-2">Capacity Sync</span>
+            </span>
+            <span className="font-mono text-xs font-semibold text-emerald-600 dark:text-emerald-400">99.99%</span>
+          </div>
+        ) : null}
+
         {rail ? (
           <Tooltip content="Expand sidebar" shortcut="[" side="right">
             <button
               type="button"
               aria-label="Expand sidebar"
               onClick={toggleSidebar}
-              className="hidden h-8 w-full items-center justify-center rounded-md text-text-3 hover:bg-overlay-hover hover:text-text lg:flex"
+              className="hidden h-10 w-full items-center justify-center rounded-md text-text-3 hover:bg-overlay-hover hover:text-text lg:flex"
             >
               <PanelLeftOpen className="h-4 w-4" />
             </button>
           </Tooltip>
         ) : null}
 
+        {/* User row: p-2 gap-3, avatar 32×32, name 14px medium, email 12px muted, hover rounded-lg */}
         <div
           className={cn(
-            'flex items-center gap-2.5 rounded-lg px-2 py-1.5',
+            'flex items-center gap-3 rounded-lg p-2 transition-colors hover:bg-overlay-hover',
             rail && 'justify-center px-0',
           )}
         >
           <Avatar name={user?.name ?? 'Guest'} src={user?.avatarUrl} size="sm" presence="online" />
           {!rail ? (
             <div className="min-w-0 flex-1">
-              <p className="truncate text-xs font-medium text-text">{user?.name ?? 'Guest'}</p>
-              <p className="truncate text-caption text-text-3">{user?.email ?? 'Not signed in'}</p>
+              <p className="truncate text-sm font-medium leading-5 text-text">{user?.name ?? 'Guest'}</p>
+              <p className="truncate text-xs leading-4 text-text-3">{user?.email ?? 'Not signed in'}</p>
             </div>
           ) : null}
         </div>

@@ -1,3 +1,4 @@
+import * as Popover from '@radix-ui/react-popover';
 import {
   BarChart3,
   Download,
@@ -36,59 +37,121 @@ export function GlossaryHint({ entry }: { entry: GlossaryEntry }) {
   );
 }
 
+export function MethodologyPopover() {
+  return (
+    <Popover.Root>
+      <Popover.Trigger asChild>
+        <button
+          type="button"
+          aria-label="View normalized board evidence methodology"
+          className="inline-flex items-center gap-1.5 rounded-md border border-border-subtle bg-surface-2/80 px-2.5 py-1 text-xs font-medium text-text-2 transition-colors hover:bg-surface-3 hover:text-text focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[color:var(--focus-ring)]"
+        >
+          <Scale className="h-3.5 w-3.5 text-brand" aria-hidden="true" />
+          <span>Methodology</span>
+        </button>
+      </Popover.Trigger>
+      <Popover.Portal>
+        <Popover.Content
+          align="start"
+          sideOffset={6}
+          className="z-50 w-80 sm:w-96 space-y-2.5 rounded-xl border border-border bg-surface p-4 shadow-e4 text-xs"
+        >
+          <div className="flex items-center gap-2 border-b border-border-subtle pb-2 text-text font-semibold">
+            <Scale className="h-4 w-4 text-brand" />
+            <span>Normalized Board Evidence (5,936 rows distilled)</span>
+          </div>
+          <div className="space-y-2 text-text-2 leading-relaxed">
+            <p>
+              <strong className="text-text font-medium">Population-weighted:</strong> small rural facilities cannot skew national averages.
+            </p>
+            <p>
+              <strong className="text-text font-medium">Z-scored Waste Index:</strong> accounts for baseline spend &amp; stay differences across income tiers.
+            </p>
+            <p>
+              <strong className="text-text font-medium">Baseline Demand:</strong> cancer incidence per 100k illustrates structural baseline differences across income tiers.
+            </p>
+          </div>
+        </Popover.Content>
+      </Popover.Portal>
+    </Popover.Root>
+  );
+}
+
 export function CompassStatCard({
   label,
   value,
+  comparison,
   sublabel,
   tone = 'neutral',
+  statusText,
   glossary,
   loading = false,
   className,
 }: {
   label: string;
   value: string;
+  comparison?: string | undefined;
   sublabel: string;
   tone?: 'brand' | 'success' | 'warning' | 'danger' | 'neutral' | undefined;
+  statusText?: string | undefined;
   glossary?: GlossaryEntry | undefined;
   loading?: boolean | undefined;
   className?: string | undefined;
 }) {
+  const badgeLabel =
+    statusText ??
+    (tone === 'danger'
+      ? 'Critical'
+      : tone === 'warning'
+        ? 'Elevated'
+        : tone === 'success'
+          ? 'Recovered'
+          : 'Evidence');
+
   if (loading) {
     return (
-      <Card className={cn('space-y-2', className)}>
-        <Skeleton className="h-4 w-36" />
+      <Card padding="md" className={cn('flex flex-col justify-between h-full space-y-2', className)}>
+        <Skeleton className="h-4 w-32" />
         <Skeleton className="h-8 w-24" />
-        <Skeleton className="h-3.5 w-44" />
+        <Skeleton className="h-3.5 w-40" />
       </Card>
     );
   }
 
   return (
     <Card
+      padding="md"
       title={glossary ? `${glossary.term}: ${glossary.definition}` : undefined}
-      className={cn('flex flex-col justify-between gap-2', className)}
+      className={cn(
+        'flex flex-col justify-between h-full space-y-2.5 rounded-xl border border-border bg-surface p-4 shadow-xs transition-colors',
+        className,
+      )}
     >
-      <div className="flex items-start justify-between gap-2">
-        <span className="text-xs font-medium text-text-2">{label}</span>
+      <div className="flex items-center justify-between gap-1.5">
+        <span className="text-xs font-medium text-text-2 truncate">{label}</span>
         {glossary ? <GlossaryHint entry={glossary} /> : null}
       </div>
 
       <div className="flex items-baseline justify-between gap-2">
-        <span className="font-mono text-2xl font-semibold tracking-tight tabular-nums text-text">
-          {value}
-        </span>
-        <Badge tone={tone} size="sm">
-          {tone === 'danger'
-            ? 'Critical'
-            : tone === 'warning'
-              ? 'Elevated'
-              : tone === 'success'
-                ? 'Recovered'
-                : 'Evidence'}
+        <div className="min-w-0">
+          <div className="font-mono text-2xl font-bold tracking-tight tabular-nums text-text sm:text-3xl">
+            {value}
+          </div>
+          {comparison ? (
+            <div className="font-mono text-xs font-semibold text-text-3 tabular-nums mt-0.5 truncate">
+              {comparison}
+            </div>
+          ) : null}
+        </div>
+
+        <Badge tone={tone} size="sm" className="shrink-0 font-medium">
+          {badgeLabel}
         </Badge>
       </div>
 
-      <p className="text-xs text-text-3">{sublabel}</p>
+      <p className="text-xs text-text-3 truncate font-normal leading-normal">
+        {sublabel}
+      </p>
     </Card>
   );
 }
@@ -145,23 +208,23 @@ export function CompassChartCard({
     <section
       aria-label={title}
       className={cn(
-        'flex flex-col rounded-xl border border-border bg-surface p-5 shadow-e1',
+        'flex flex-col justify-between rounded-xl border border-border bg-surface p-4 sm:p-5 shadow-xs',
         className,
       )}
     >
       <header
         title={glossary ? `${glossary.term}: ${glossary.definition}` : title}
-        className="mb-4 flex flex-wrap items-start justify-between gap-3"
+        className="mb-3 flex flex-wrap items-center justify-between gap-2"
       >
         <div className="min-w-0 flex-1 space-y-0.5">
           <div className="flex items-center gap-1.5">
-            <h2 className="text-sm font-semibold text-text">{title}</h2>
+            <h2 className="text-sm font-semibold tracking-tight text-text truncate">{title}</h2>
             {glossary ? <GlossaryHint entry={glossary} /> : null}
           </div>
-          {subtitle ? <p className="text-xs text-text-3">{subtitle}</p> : null}
+          {subtitle ? <p className="text-xs text-text-3 truncate sm:text-caption">{subtitle}</p> : null}
         </div>
 
-        <div className="flex flex-wrap items-center gap-1.5">
+        <div className="flex shrink-0 items-center gap-1.5">
           {headerExtra}
           {tableColumns && tableRows && tableRows.length > 0 && !loading && !error ? (
             <>
@@ -263,19 +326,19 @@ export function CompassScreenTabs({
   const tabs = [
     {
       id: 'shock',
-      label: '1. Shock & Recovery',
+      label: 'Shock & Recovery',
       tag: 'Capacity',
       to: '/compass/shock-recovery',
     },
     {
       id: 'workforce',
-      label: '2. Workforce Strain',
+      label: 'Workforce Strain',
       tag: 'Supply',
       to: '/compass/workforce-strain',
     },
     {
       id: 'efficiency',
-      label: '3. Efficiency Levers',
+      label: 'Efficiency Levers',
       tag: 'Waste',
       to: '/compass/efficiency-levers',
     },
@@ -312,18 +375,5 @@ export function CompassScreenTabs({
 }
 
 export function MethodologyNote() {
-  return (
-    <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 rounded-lg border border-border-subtle bg-surface-2/70 px-3.5 py-2 text-xs text-text-2">
-      <span className="inline-flex items-center gap-1.5 font-medium text-text">
-        <Scale className="h-3.5 w-3.5 text-brand-text" aria-hidden="true" />
-        Normalized Board Evidence (5,936 rows distilled)
-      </span>
-      <span>
-        <strong>Population-weighted:</strong> small rural facilities cannot skew national averages.
-      </span>
-      <span>
-        <strong>Z-scored Waste Index:</strong> accounts for baseline spend &amp; stay differences across income tiers.
-      </span>
-    </div>
-  );
+  return null;
 }
