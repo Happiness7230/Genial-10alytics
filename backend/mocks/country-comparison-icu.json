@@ -1,0 +1,76 @@
+{
+  "synthetic": true,
+  "metric": "icu_occupancy_pct_change",
+  "rows": [
+    {
+      "iso3": "EGY",
+      "country_name": "Egypt",
+      "acute_val": 70.5,
+      "pre_val": 50.4,
+      "change": 20.1
+    },
+    {
+      "iso3": "NGA",
+      "country_name": "Nigeria",
+      "acute_val": 85.0,
+      "pre_val": 66.9,
+      "change": 18.1
+    },
+    {
+      "iso3": "ETH",
+      "country_name": "Ethiopia",
+      "acute_val": 86.0,
+      "pre_val": 68.6,
+      "change": 17.4
+    },
+    {
+      "iso3": "NLD",
+      "country_name": "Netherlands",
+      "acute_val": 86.2,
+      "pre_val": 69.2,
+      "change": 17.0
+    },
+    {
+      "iso3": "RWA",
+      "country_name": "Rwanda",
+      "acute_val": 74.8,
+      "pre_val": 58.8,
+      "change": 16.0
+    },
+    {
+      "iso3": "KEN",
+      "country_name": "Kenya",
+      "acute_val": 85.6,
+      "pre_val": 71.4,
+      "change": 14.3
+    },
+    {
+      "iso3": "MWI",
+      "country_name": "Malawi",
+      "acute_val": 72.7,
+      "pre_val": 58.8,
+      "change": 14.0
+    },
+    {
+      "iso3": "IND",
+      "country_name": "India",
+      "acute_val": 81.3,
+      "pre_val": 67.8,
+      "change": 13.5
+    },
+    {
+      "iso3": "IRL",
+      "country_name": "Ireland",
+      "acute_val": 79.4,
+      "pre_val": 66.8,
+      "change": 12.7
+    },
+    {
+      "iso3": "AUT",
+      "country_name": "Austria",
+      "acute_val": 85.6,
+      "pre_val": 73.0,
+      "change": 12.6
+    }
+  ]
+}

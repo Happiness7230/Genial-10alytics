@@ -10,8 +10,6 @@ import { OnboardingChecklist } from '@/components/shared/OnboardingChecklist';
 import { ConfirmProvider, TooltipProvider } from '@/components/ui';
 import { AuditLogPage } from '@/features/audit/pages/AuditLogPage';
 import { LoginPage } from '@/features/auth/pages/AuthPages';
-import { BillingPage } from '@/features/billing/pages/BillingPage';
-import { ApiKeysWebhooksPage } from '@/features/developer/pages/ApiKeysWebhooksPage';
 import { NotificationsPage } from '@/features/notifications/pages/NotificationsPage';
 import { TeamPage } from '@/features/team/pages/TeamPage';
 
@@ -35,16 +33,7 @@ function wrap(ui: React.ReactElement, initialEntries: string[] = ['/']) {
   );
 }
 
-describe('Phase 9 Product Pages', () => {
-  it('renders BillingPage with interval switching and server-pricing advisory', () => {
-    render(wrap(<BillingPage />));
-    expect(screen.getByText('Billing & Plans')).toBeInTheDocument();
-    expect(screen.getByText('Server-verified pricing')).toBeInTheDocument();
-
-    fireEvent.click(screen.getByRole('radio', { name: 'Monthly' }));
-    expect(screen.getByText('$49')).toBeInTheDocument();
-  });
-
+describe('Governance & Workspace Pages', () => {
   it('renders TeamPage RBAC matrix and adds a member via invite dialog', async () => {
     render(wrap(<TeamPage />));
     expect(screen.getByText('RBAC capability matrix')).toBeInTheDocument();
@@ -59,29 +48,6 @@ describe('Phase 9 Product Pages', () => {
     fireEvent.click(screen.getByRole('button', { name: 'Send invite' }));
 
     expect(await screen.findByText('Linus Torvalds')).toBeInTheDocument();
-  });
-
-  it('issues one-time API key and enforces HTTPS for webhook registration', async () => {
-    render(wrap(<ApiKeysWebhooksPage />));
-
-    fireEvent.click(screen.getByRole('button', { name: /Create key/i }));
-    fireEvent.change(await screen.findByLabelText(/Key label/i), {
-      target: { value: 'Staging Runner' },
-    });
-    fireEvent.click(screen.getByRole('button', { name: 'Generate key' }));
-
-    expect(await screen.findByText('Copy your new API key now')).toBeInTheDocument();
-
-    const webhooksTab = await screen.findByRole('tab', { name: /Webhooks/i });
-    fireEvent.mouseDown(webhooksTab);
-    fireEvent.click(webhooksTab);
-    fireEvent.click(await screen.findByRole('button', { name: /Add endpoint/i }));
-    fireEvent.change(await screen.findByLabelText(/Endpoint URL/i), {
-      target: { value: 'http://insecure.example.com/hook' },
-    });
-    fireEvent.click(screen.getByRole('button', { name: 'Add endpoint' }));
-
-    expect((await screen.findAllByText('Webhook URL must use https://')).length).toBeGreaterThanOrEqual(2);
   });
 
   it('inspects AuditLogPage metadata drawer with automatic secret redaction', async () => {

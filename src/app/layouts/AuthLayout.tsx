@@ -15,22 +15,22 @@ export function AuthLayout({ title, subtitle, children }: AuthLayoutProps) {
       <aside className="surface-noise relative hidden flex-col justify-between border-e border-border bg-surface p-10 lg:flex">
         <div className="flex items-center gap-2.5">
           <span className="inline-flex h-8 w-8 items-center justify-center rounded-md bg-brand text-sm font-semibold text-brand-foreground">
-            G
+            C
           </span>
-          <span className="text-base font-semibold tracking-tight text-text">Genial</span>
+          <span className="text-base font-semibold tracking-tight text-text">Capacity Compass</span>
         </div>
 
         <div className="max-w-md space-y-4">
           <p className="text-3xl font-semibold tracking-tight text-text">
-            Precision software built for teams who care about every millisecond.
+            Three evidence-backed board decisions from 5,936 rows of health capacity data.
           </p>
           <p className="text-sm text-text-2">
-            Token-driven surfaces, fail-closed security, and keyboard-first workflows out of the
-            box.
+            Acute shock tracking, workforce vacancy-burnout diagnostics, and Z-scored waste-risk
+            efficiency levers for regional health authorities.
           </p>
         </div>
 
-        <p className="text-xs text-text-3">© {new Date().getFullYear()} Genial Studio</p>
+        <p className="text-xs text-text-3">© {new Date().getFullYear()} Capacity Compass</p>
       </aside>
 
       {/* Form canvas */}
@@ -38,9 +38,9 @@ export function AuthLayout({ title, subtitle, children }: AuthLayoutProps) {
         <div className="w-full max-w-[420px] space-y-6">
           <div className="flex items-center gap-2 lg:hidden">
             <span className="inline-flex h-7 w-7 items-center justify-center rounded-md bg-brand text-xs font-semibold text-brand-foreground">
-              G
+              C
             </span>
-            <span className="text-sm font-semibold text-text">Genial</span>
+            <span className="text-sm font-semibold text-text">Capacity Compass</span>
           </div>
 
           <Card padding="lg" className="shadow-e2">

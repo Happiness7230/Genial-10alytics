@@ -56,17 +56,14 @@ export function DashboardLayout({
   useShortcut('sidebar.toggle', () => {
     toggleSidebar();
   });
-  useShortcut('nav.dashboard', () => {
-    void navigate('/dashboard');
+  useShortcut('nav.compass', () => {
+    void navigate('/compass/shock-recovery');
   });
   useShortcut('nav.users', () => {
     void navigate('/users');
   });
   useShortcut('nav.settings', () => {
     void navigate('/settings');
-  });
-  useShortcut('nav.design-system', () => {
-    void navigate('/design-system');
   });
 
   const activeMatch = [...matches].reverse().find((m) => Boolean((m.handle as RouteHandle | undefined)?.title));
@@ -79,8 +76,8 @@ export function DashboardLayout({
 
     const timer = setTimeout(() => {
       const h1 = mainEl?.querySelector<HTMLElement>('h1');
-      const headingText = h1?.textContent ?? handle?.title ?? 'Genial';
-      document.title = `${headingText} · Genial`;
+      const headingText = h1?.textContent ?? handle?.title ?? 'Capacity Compass';
+      document.title = `${headingText} · Capacity Compass`;
       setRouteAnnouncement(`Navigated to ${headingText}`);
       if (h1) {
         if (!h1.hasAttribute('tabindex')) h1.setAttribute('tabindex', '-1');

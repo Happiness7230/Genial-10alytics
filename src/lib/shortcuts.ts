@@ -28,10 +28,9 @@ export const DEFAULT_SHORTCUTS: readonly Omit<ShortcutDefinition, 'handler' | 'w
   { id: 'search.focus', label: 'Focus search', scope: 'global', defaultKeys: '/' },
   { id: 'sidebar.toggle', label: 'Toggle sidebar', scope: 'global', defaultKeys: '[' },
   { id: 'action.create', label: 'Create new item', scope: 'global', defaultKeys: 'c' },
-  { id: 'nav.dashboard', label: 'Go to Dashboard', scope: 'navigation', defaultKeys: 'g d' },
+  { id: 'nav.compass', label: 'Go to Shock & Recovery', scope: 'navigation', defaultKeys: 'g c' },
   { id: 'nav.users', label: 'Go to Users', scope: 'navigation', defaultKeys: 'g u' },
   { id: 'nav.settings', label: 'Go to Settings', scope: 'navigation', defaultKeys: 'g s' },
-  { id: 'nav.design-system', label: 'Go to Design System', scope: 'navigation', defaultKeys: 'g x' },
 ] as const;
 
 export function normalizeCombo(raw: string): string {

@@ -17,26 +17,26 @@ export interface NotificationItem {
 }
 
 const DEFAULT_WORKSPACES: WorkspaceSummary[] = [
-  { id: 'ws-genial', name: 'Genial Studio', slug: 'genial-studio', plan: 'pro' },
-  { id: 'ws-labs', name: 'Genial Labs', slug: 'genial-labs', plan: 'enterprise' },
+  { id: 'ws-compass', name: 'Capacity Compass', slug: 'capacity-compass', plan: 'enterprise' },
+  { id: 'ws-regional', name: 'Regional Health Board', slug: 'regional-board', plan: 'enterprise' },
 ];
 
 const DEFAULT_NOTIFICATIONS: NotificationItem[] = [
   {
     id: 'n-1',
-    title: 'API key rotated',
-    description: 'Production webhook signing secret was rotated by Ada Lovelace.',
+    title: 'Waste-Risk alert: South Korea benchmark',
+    description: 'Z-scored Waste-Risk Index reached 7.74 in the latest cross-system run.',
     createdAt: '2026-11-28T06:10:00Z',
     read: false,
-    href: '/settings/api-keys',
+    href: '/compass/efficiency-levers',
   },
   {
     id: 'n-2',
-    title: 'Weekly digest ready',
-    description: 'Workspace uptime remained at 99.99% across all regions.',
+    title: 'Post-pandemic recovery check',
+    description: 'Respiratory illness stabilized at 10.48% while ED 4-hour performance stayed at 67.5%.',
     createdAt: '2026-11-27T18:00:00Z',
     read: true,
-    href: '/dashboard',
+    href: '/compass/shock-recovery',
   },
 ];
 
@@ -65,7 +65,7 @@ export const useUiStore = create<UiState>((set) => ({
   mobileSidebarOpen: false,
   commandPaletteOpen: false,
   shortcutsModalOpen: false,
-  activeWorkspaceId: 'ws-genial',
+  activeWorkspaceId: 'ws-compass',
   workspaces: DEFAULT_WORKSPACES,
   notifications: DEFAULT_NOTIFICATIONS,
   setSidebarCollapsed: (sidebarCollapsed) => {
@@ -107,7 +107,7 @@ export const useUiStore = create<UiState>((set) => ({
       mobileSidebarOpen: false,
       commandPaletteOpen: false,
       shortcutsModalOpen: false,
-      activeWorkspaceId: 'ws-genial',
+      activeWorkspaceId: 'ws-compass',
       notifications: DEFAULT_NOTIFICATIONS,
     });
   },

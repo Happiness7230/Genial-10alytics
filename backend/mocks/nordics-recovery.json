@@ -1,0 +1,331 @@
+{
+  "synthetic": true,
+  "metric": "elective_wait_weeks",
+  "series": [
+    {
+      "year_quarter": "2021 Q4",
+      "country_name": "Germany",
+      "elective_wait_weeks": 18.9
+    },
+    {
+      "year_quarter": "2021 Q4",
+      "country_name": "Norway",
+      "elective_wait_weeks": 11.81
+    },
+    {
+      "year_quarter": "2021 Q4",
+      "country_name": "Sweden",
+      "elective_wait_weeks": 13.055
+    },
+    {
+      "year_quarter": "2021 Q4",
+      "country_name": "Denmark",
+      "elective_wait_weeks": 14.48
+    },
+    {
+      "year_quarter": "2021 Q4",
+      "country_name": "Finland",
+      "elective_wait_weeks": 12.565
+    },
+    {
+      "year_quarter": "2022 Q1",
+      "country_name": "Germany",
+      "elective_wait_weeks": 14.63
+    },
+    {
+      "year_quarter": "2022 Q1",
+      "country_name": "Finland",
+      "elective_wait_weeks": 10.85
+    },
+    {
+      "year_quarter": "2022 Q1",
+      "country_name": "Norway",
+      "elective_wait_weeks": 10.55
+    },
+    {
+      "year_quarter": "2022 Q1",
+      "country_name": "Sweden",
+      "elective_wait_weeks": 11.745
+    },
+    {
+      "year_quarter": "2022 Q1",
+      "country_name": "Denmark",
+      "elective_wait_weeks": 12.11
+    },
+    {
+      "year_quarter": "2022 Q2",
+      "country_name": "Sweden",
+      "elective_wait_weeks": 10.32
+    },
+    {
+      "year_quarter": "2022 Q2",
+      "country_name": "Germany",
+      "elective_wait_weeks": 11.845
+    },
+    {
+      "year_quarter": "2022 Q2",
+      "country_name": "Finland",
+      "elective_wait_weeks": 9.69
+    },
+    {
+      "year_quarter": "2022 Q2",
+      "country_name": "Norway",
+      "elective_wait_weeks": 9.4
+    },
+    {
+      "year_quarter": "2022 Q2",
+      "country_name": "Denmark",
+      "elective_wait_weeks": 11.185
+    },
+    {
+      "year_quarter": "2022 Q3",
+      "country_name": "Denmark",
+      "elective_wait_weeks": 9.87
+    },
+    {
+      "year_quarter": "2022 Q3",
+      "country_name": "Finland",
+      "elective_wait_weeks": 8.56
+    },
+    {
+      "year_quarter": "2022 Q3",
+      "country_name": "Germany",
+      "elective_wait_weeks": 9.445
+    },
+    {
+      "year_quarter": "2022 Q3",
+      "country_name": "Norway",
+      "elective_wait_weeks": 8.605
+    },
+    {
+      "year_quarter": "2022 Q3",
+      "country_name": "Sweden",
+      "elective_wait_weeks": 9.19
+    },
+    {
+      "year_quarter": "2022 Q4",
+      "country_name": "Finland",
+      "elective_wait_weeks": 9.02
+    },
+    {
+      "year_quarter": "2022 Q4",
+      "country_name": "Germany",
+      "elective_wait_weeks": 9.325
+    },
+    {
+      "year_quarter": "2022 Q4",
+      "country_name": "Sweden",
+      "elective_wait_weeks": 9.415
+    },
+    {
+      "year_quarter": "2022 Q4",
+      "country_name": "Norway",
+      "elective_wait_weeks": 8.35
+    },
+    {
+      "year_quarter": "2022 Q4",
+      "country_name": "Denmark",
+      "elective_wait_weeks": 9.81
+    },
+    {
+      "year_quarter": "2023 Q1",
+      "country_name": "Norway",
+      "elective_wait_weeks": 8.36
+    },
+    {
+      "year_quarter": "2023 Q1",
+      "country_name": "Denmark",
+      "elective_wait_weeks": 9.53
+    },
+    {
+      "year_quarter": "2023 Q1",
+      "country_name": "Germany",
+      "elective_wait_weeks": 9.315
+    },
+    {
+      "year_quarter": "2023 Q1",
+      "country_name": "Finland",
+      "elective_wait_weeks": 8.88
+    },
+    {
+      "year_quarter": "2023 Q1",
+      "country_name": "Sweden",
+      "elective_wait_weeks": 9.74
+    },
+    {
+      "year_quarter": "2023 Q2",
+      "country_name": "Sweden",
+      "elective_wait_weeks": 9.24
+    },
+    {
+      "year_quarter": "2023 Q2",
+      "country_name": "Norway",
+      "elective_wait_weeks": 8.07
+    },
+    {
+      "year_quarter": "2023 Q2",
+      "country_name": "Finland",
+      "elective_wait_weeks": 8.565
+    },
+    {
+      "year_quarter": "2023 Q2",
+      "country_name": "Germany",
+      "elective_wait_weeks": 9.455
+    },
+    {
+      "year_quarter": "2023 Q2",
+      "country_name": "Denmark",
+      "elective_wait_weeks": 9.095
+    },
+    {
+      "year_quarter": "2023 Q3",
+      "country_name": "Germany",
+      "elective_wait_weeks": 9.14
+    },
+    {
+      "year_quarter": "2023 Q3",
+      "country_name": "Denmark",
+      "elective_wait_weeks": 9.49
+    },
+    {
+      "year_quarter": "2023 Q3",
+      "country_name": "Finland",
+      "elective_wait_weeks": 8.965
+    },
+    {
+      "year_quarter": "2023 Q3",
+      "country_name": "Sweden",
+      "elective_wait_weeks": 9.45
+    },
+    {
+      "year_quarter": "2023 Q3",
+      "country_name": "Norway",
+      "elective_wait_weeks": 7.84
+    },
+    {
+      "year_quarter": "2023 Q4",
+      "country_name": "Finland",
+      "elective_wait_weeks": 8.305
+    },
+    {
+      "year_quarter": "2023 Q4",
+      "country_name": "Germany",
+      "elective_wait_weeks": 8.945
+    },
+    {
+      "year_quarter": "2023 Q4",
+      "country_name": "Denmark",
+      "elective_wait_weeks": 9.035
+    },
+    {
+      "year_quarter": "2023 Q4",
+      "country_name": "Sweden",
+      "elective_wait_weeks": 8.975
+    },
+    {
+      "year_quarter": "2023 Q4",
+      "country_name": "Norway",
+      "elective_wait_weeks": 8.1
+    },
+    {
+      "year_quarter": "2024 Q1",
+      "country_name": "Denmark",
+      "elective_wait_weeks": 9.425
+    },
+    {
+      "year_quarter": "2024 Q1",
+      "country_name": "Norway",
+      "elective_wait_weeks": 8.48
+    },
+    {
+      "year_quarter": "2024 Q1",
+      "country_name": "Finland",
+      "elective_wait_weeks": 8.24
+    },
+    {
+      "year_quarter": "2024 Q1",
+      "country_name": "Germany",
+      "elective_wait_weeks": 8.93
+    },
+    {
+      "year_quarter": "2024 Q1",
+      "country_name": "Sweden",
+      "elective_wait_weeks": 8.915
+    },
+    {
+      "year_quarter": "2024 Q2",
+      "country_name": "Germany",
+      "elective_wait_weeks": 9.1
+    },
+    {
+      "year_quarter": "2024 Q2",
+      "country_name": "Finland",
+      "elective_wait_weeks": 8.315
+    },
+    {
+      "year_quarter": "2024 Q2",
+      "country_name": "Sweden",
+      "elective_wait_weeks": 9.23
+    },
+    {
+      "year_quarter": "2024 Q2",
+      "country_name": "Norway",
+      "elective_wait_weeks": 7.54
+    },
+    {
+      "year_quarter": "2024 Q2",
+      "country_name": "Denmark",
+      "elective_wait_weeks": 9.69
+    },
+    {
+      "year_quarter": "2024 Q3",
+      "country_name": "Sweden",
+      "elective_wait_weeks": 8.795
+    },
+    {
+      "year_quarter": "2024 Q3",
+      "country_name": "Norway",
+      "elective_wait_weeks": 8.13
+    },
+    {
+      "year_quarter": "2024 Q3",
+      "country_name": "Finland",
+      "elective_wait_weeks": 8.825
+    },
+    {
+      "year_quarter": "2024 Q3",
+      "country_name": "Germany",
+      "elective_wait_weeks": 8.65
+    },
+    {
+      "year_quarter": "2024 Q3",
+      "country_name": "Denmark",
+      "elective_wait_weeks": 9.62
+    },
+    {
+      "year_quarter": "2024 Q4",
+      "country_name": "Denmark",
+      "elective_wait_weeks": 9.235
+    },
+    {
+      "year_quarter": "2024 Q4",
+      "country_name": "Finland",
+      "elective_wait_weeks": 8.45
+    },
+    {
+      "year_quarter": "2024 Q4",
+      "country_name": "Germany",
+      "elective_wait_weeks": 8.985
+    },
+    {
+      "year_quarter": "2024 Q4",
+      "country_name": "Sweden",
+      "elective_wait_weeks": 8.325
+    },
+    {
+      "year_quarter": "2024 Q4",
+      "country_name": "Norway",
+      "elective_wait_weeks": 7.61
+    }
+  ]
+}

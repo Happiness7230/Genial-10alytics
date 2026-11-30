@@ -1,4 +1,16 @@
 import { delay, http, HttpResponse } from 'msw';
+import burnoutTrendData from '@backend/mocks/burnout-trend.json';
+import cancerTrendsData from '@backend/mocks/cancer-trends.json';
+import countryComparisonIcuData from '@backend/mocks/country-comparison-icu.json';
+import electiveTopMoversData from '@backend/mocks/elective-top-movers.json';
+import nordicsRecoveryData from '@backend/mocks/nordics-recovery.json';
+import respiratoryIllnessData from '@backend/mocks/respiratory-illness.json';
+import shockRecoveryGbrData from '@backend/mocks/shock-recovery-GBR.json';
+import spendingUkVsEuData from '@backend/mocks/spending-uk-vs-eu.json';
+import ukVsEuElectiveData from '@backend/mocks/uk-vs-eu-elective.json';
+import wasteRiskIndexData from '@backend/mocks/waste-risk-index.json';
+import workforceScatterData from '@backend/mocks/workforce-scatter.json';
+import numbersData from '@exports/numbers.json';
 import type { UserRecord } from '@/features/users/schemas/user.schema';
 import { mockConfig } from '@/mocks/mockConfig';
 
@@ -242,5 +254,78 @@ export const handlers = [
     if (blocked) return blocked;
     usersDb = usersDb.filter((u) => u.id !== params.id);
     return new HttpResponse(null, { status: 204 });
+  }),
+
+  // Capacity Compass Board Analytics Endpoints
+  http.get('*/api/compass/numbers', async () => {
+    const blocked = await applyMockMiddleware();
+    if (blocked) return blocked;
+    return HttpResponse.json(numbersData);
+  }),
+
+  http.get('*/api/compass/shock-recovery', async () => {
+    const blocked = await applyMockMiddleware();
+    if (blocked) return blocked;
+    return HttpResponse.json(shockRecoveryGbrData);
+  }),
+
+  http.get('*/api/compass/country-icu', async () => {
+    const blocked = await applyMockMiddleware();
+    if (blocked) return blocked;
+    return HttpResponse.json(countryComparisonIcuData);
+  }),
+
+  http.get('*/api/compass/uk-vs-eu-elective', async () => {
+    const blocked = await applyMockMiddleware();
+    if (blocked) return blocked;
+    return HttpResponse.json(ukVsEuElectiveData);
+  }),
+
+  http.get('*/api/compass/nordics-recovery', async () => {
+    const blocked = await applyMockMiddleware();
+    if (blocked) return blocked;
+    return HttpResponse.json(nordicsRecoveryData);
+  }),
+
+  http.get('*/api/compass/respiratory-illness', async () => {
+    const blocked = await applyMockMiddleware();
+    if (blocked) return blocked;
+    return HttpResponse.json(respiratoryIllnessData);
+  }),
+
+  http.get('*/api/compass/workforce-scatter', async () => {
+    const blocked = await applyMockMiddleware();
+    if (blocked) return blocked;
+    return HttpResponse.json(workforceScatterData);
+  }),
+
+  http.get('*/api/compass/burnout-trend', async () => {
+    const blocked = await applyMockMiddleware();
+    if (blocked) return blocked;
+    return HttpResponse.json(burnoutTrendData);
+  }),
+
+  http.get('*/api/waste-risk', async () => {
+    const blocked = await applyMockMiddleware();
+    if (blocked) return blocked;
+    return HttpResponse.json(wasteRiskIndexData);
+  }),
+
+  http.get('*/api/compass/spending-uk-vs-eu', async () => {
+    const blocked = await applyMockMiddleware();
+    if (blocked) return blocked;
+    return HttpResponse.json(spendingUkVsEuData);
+  }),
+
+  http.get('*/api/compass/cancer-trends', async () => {
+    const blocked = await applyMockMiddleware();
+    if (blocked) return blocked;
+    return HttpResponse.json(cancerTrendsData);
+  }),
+
+  http.get('*/api/compass/elective-top-movers', async () => {
+    const blocked = await applyMockMiddleware();
+    if (blocked) return blocked;
+    return HttpResponse.json(electiveTopMoversData);
   }),
 ];

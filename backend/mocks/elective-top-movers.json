@@ -1,0 +1,230 @@
+{
+  "synthetic": true,
+  "metric": "elective_wait_change_2019_2021",
+  "rows": [
+    {
+      "iso3": "FRA",
+      "country_name": "France",
+      "wait_2019": 10.2,
+      "wait_2021": 32.7,
+      "change": 22.5
+    },
+    {
+      "iso3": "NLD",
+      "country_name": "Netherlands",
+      "wait_2019": 9.3,
+      "wait_2021": 23.2,
+      "change": 13.9
+    },
+    {
+      "iso3": "DEU",
+      "country_name": "Germany",
+      "wait_2019": 8.8,
+      "wait_2021": 22.5,
+      "change": 13.7
+    },
+    {
+      "iso3": "ZAF",
+      "country_name": "South Africa",
+      "wait_2019": 14.8,
+      "wait_2021": 28.5,
+      "change": 13.7
+    },
+    {
+      "iso3": "TUR",
+      "country_name": "T\u00fcrkiye",
+      "wait_2019": 10.5,
+      "wait_2021": 23.2,
+      "change": 12.7
+    },
+    {
+      "iso3": "MWI",
+      "country_name": "Malawi",
+      "wait_2019": 10.8,
+      "wait_2021": 22.8,
+      "change": 12.0
+    },
+    {
+      "iso3": "ITA",
+      "country_name": "Italy",
+      "wait_2019": 9.9,
+      "wait_2021": 21.2,
+      "change": 11.3
+    },
+    {
+      "iso3": "ETH",
+      "country_name": "Ethiopia",
+      "wait_2019": 11.6,
+      "wait_2021": 22.5,
+      "change": 10.9
+    },
+    {
+      "iso3": "IND",
+      "country_name": "India",
+      "wait_2019": 10.3,
+      "wait_2021": 20.8,
+      "change": 10.6
+    },
+    {
+      "iso3": "BRA",
+      "country_name": "Brazil",
+      "wait_2019": 12.8,
+      "wait_2021": 23.5,
+      "change": 10.6
+    },
+    {
+      "iso3": "KEN",
+      "country_name": "Kenya",
+      "wait_2019": 10.8,
+      "wait_2021": 20.9,
+      "change": 10.2
+    },
+    {
+      "iso3": "IRL",
+      "country_name": "Ireland",
+      "wait_2019": 7.4,
+      "wait_2021": 17.1,
+      "change": 9.7
+    },
+    {
+      "iso3": "UGA",
+      "country_name": "Uganda",
+      "wait_2019": 11.3,
+      "wait_2021": 20.2,
+      "change": 8.9
+    },
+    {
+      "iso3": "MEX",
+      "country_name": "Mexico",
+      "wait_2019": 10.0,
+      "wait_2021": 18.6,
+      "change": 8.6
+    },
+    {
+      "iso3": "ESP",
+      "country_name": "Spain",
+      "wait_2019": 9.1,
+      "wait_2021": 17.6,
+      "change": 8.5
+    },
+    {
+      "iso3": "CAN",
+      "country_name": "Canada",
+      "wait_2019": 6.8,
+      "wait_2021": 15.1,
+      "change": 8.3
+    },
+    {
+      "iso3": "NGA",
+      "country_name": "Nigeria",
+      "wait_2019": 11.3,
+      "wait_2021": 18.9,
+      "change": 7.6
+    },
+    {
+      "iso3": "AUT",
+      "country_name": "Austria",
+      "wait_2019": 8.3,
+      "wait_2021": 15.6,
+      "change": 7.3
+    },
+    {
+      "iso3": "CHE",
+      "country_name": "Switzerland",
+      "wait_2019": 8.5,
+      "wait_2021": 15.8,
+      "change": 7.3
+    },
+    {
+      "iso3": "DNK",
+      "country_name": "Denmark",
+      "wait_2019": 9.3,
+      "wait_2021": 16.2,
+      "change": 6.9
+    },
+    {
+      "iso3": "GBR",
+      "country_name": "United Kingdom",
+      "wait_2019": 7.8,
+      "wait_2021": 13.8,
+      "change": 6.0
+    },
+    {
+      "iso3": "EGY",
+      "country_name": "Egypt",
+      "wait_2019": 7.1,
+      "wait_2021": 12.9,
+      "change": 5.8
+    },
+    {
+      "iso3": "SWE",
+      "country_name": "Sweden",
+      "wait_2019": 8.8,
+      "wait_2021": 14.6,
+      "change": 5.8
+    },
+    {
+      "iso3": "USA",
+      "country_name": "United States",
+      "wait_2019": 5.8,
+      "wait_2021": 11.6,
+      "change": 5.8
+    },
+    {
+      "iso3": "RWA",
+      "country_name": "Rwanda",
+      "wait_2019": 8.6,
+      "wait_2021": 14.2,
+      "change": 5.7
+    },
+    {
+      "iso3": "NOR",
+      "country_name": "Norway",
+      "wait_2019": 7.8,
+      "wait_2021": 13.4,
+      "change": 5.7
+    },
+    {
+      "iso3": "FIN",
+      "country_name": "Finland",
+      "wait_2019": 8.4,
+      "wait_2021": 13.0,
+      "change": 4.7
+    },
+    {
+      "iso3": "AUS",
+      "country_name": "Australia",
+      "wait_2019": 8.5,
+      "wait_2021": 11.8,
+      "change": 3.2
+    },
+    {
+      "iso3": "KOR",
+      "country_name": "South Korea",
+      "wait_2019": 12.7,
+      "wait_2021": 15.3,
+      "change": 2.6
+    },
+    {
+      "iso3": "CHN",
+      "country_name": "China",
+      "wait_2019": 9.9,
+      "wait_2021": 12.3,
+      "change": 2.5
+    },
+    {
+      "iso3": "JPN",
+      "country_name": "Japan",
+      "wait_2019": 9.1,
+      "wait_2021": 11.3,
+      "change": 2.2
+    },
+    {
+      "iso3": "NZL",
+      "country_name": "New Zealand",
+      "wait_2019": 6.3,
+      "wait_2021": 7.5,
+      "change": 1.2
+    }
+  ]
+}

@@ -1,18 +1,15 @@
 import {
+  Activity,
   Bell,
-  Calendar,
-  CreditCard,
   FolderOpen,
+  Gauge,
+  HeartPulse,
   Inbox,
-  Kanban,
-  KeyRound,
-  LayoutDashboard,
   Palette,
   ScrollText,
   Settings,
   Shield,
   ShieldCheck,
-  UploadCloud,
   User,
   Users,
 } from 'lucide-react';
@@ -58,13 +55,31 @@ export function AppShell({
   useEffect(() => {
     return commandRegistry.registerMany([
       {
-        id: 'go-dashboard',
-        label: t('nav.dashboard'),
+        id: 'go-shock-recovery',
+        label: t('nav.shockRecovery'),
         group: 'Navigation',
-        shortcutId: 'nav.dashboard',
-        icon: <LayoutDashboard className="h-4 w-4" />,
+        shortcutId: 'nav.compass',
+        icon: <Activity className="h-4 w-4" />,
         onSelect: () => {
-          void navigate('/dashboard');
+          void navigate('/compass/shock-recovery');
+        },
+      },
+      {
+        id: 'go-workforce-strain',
+        label: t('nav.workforceStrain'),
+        group: 'Navigation',
+        icon: <HeartPulse className="h-4 w-4" />,
+        onSelect: () => {
+          void navigate('/compass/workforce-strain');
+        },
+      },
+      {
+        id: 'go-efficiency-levers',
+        label: t('nav.efficiencyLevers'),
+        group: 'Navigation',
+        icon: <Gauge className="h-4 w-4" />,
+        onSelect: () => {
+          void navigate('/compass/efficiency-levers');
         },
       },
       {
@@ -76,16 +91,6 @@ export function AppShell({
         icon: <Users className="h-4 w-4" />,
         onSelect: () => {
           void navigate('/users');
-        },
-      },
-      {
-        id: 'go-billing',
-        label: t('nav.billing'),
-        group: 'Settings',
-        permission: 'billing:view',
-        icon: <CreditCard className="h-4 w-4" />,
-        onSelect: () => {
-          void navigate('/billing');
         },
       },
       {
@@ -104,16 +109,34 @@ export function AppShell({
   const sections = useMemo<SidebarSection[]>(
     () => [
       {
+        id: 'compass',
+        label: t('nav.compass'),
+        items: [
+          {
+            id: 'shock-recovery',
+            label: t('nav.shockRecovery'),
+            to: '/compass/shock-recovery',
+            icon: <Activity className="h-4 w-4" />,
+            shortcut: 'g c',
+          },
+          {
+            id: 'workforce-strain',
+            label: t('nav.workforceStrain'),
+            to: '/compass/workforce-strain',
+            icon: <HeartPulse className="h-4 w-4" />,
+          },
+          {
+            id: 'efficiency-levers',
+            label: t('nav.efficiencyLevers'),
+            to: '/compass/efficiency-levers',
+            icon: <Gauge className="h-4 w-4" />,
+          },
+        ],
+      },
+      {
         id: 'overview',
         label: t('nav.overview'),
         items: [
-          {
-            id: 'dashboard',
-            label: t('nav.dashboard'),
-            to: '/dashboard',
-            icon: <LayoutDashboard className="h-4 w-4" />,
-            shortcut: 'g d',
-          },
           {
             id: 'inbox',
             label: t('nav.inbox'),
@@ -158,47 +181,9 @@ export function AppShell({
         ],
       },
       {
-        id: 'workflows',
-        label: t('nav.work'),
-        items: [
-          {
-            id: 'kanban',
-            label: t('nav.kanban'),
-            to: '/workflows/kanban',
-            icon: <Kanban className="h-4 w-4" />,
-          },
-          {
-            id: 'calendar',
-            label: t('nav.calendar'),
-            to: '/workflows/calendar',
-            icon: <Calendar className="h-4 w-4" />,
-          },
-          {
-            id: 'import',
-            label: t('nav.import'),
-            to: '/workflows/import',
-            icon: <UploadCloud className="h-4 w-4" />,
-          },
-        ],
-      },
-      {
         id: 'admin',
         label: 'Platform',
         items: [
-          {
-            id: 'billing',
-            label: t('nav.billing'),
-            to: '/billing',
-            permission: 'billing:view',
-            icon: <CreditCard className="h-4 w-4" />,
-          },
-          {
-            id: 'api-keys',
-            label: t('nav.apiKeys'),
-            to: '/api-keys',
-            permission: 'api_keys:manage',
-            icon: <KeyRound className="h-4 w-4" />,
-          },
           {
             id: 'audit-log',
             label: t('nav.auditLog'),
@@ -213,12 +198,6 @@ export function AppShell({
             icon: <Settings className="h-4 w-4" />,
             shortcut: 'g s',
           },
-          {
-            id: 'design-system',
-            label: t('nav.designSystem'),
-            to: '/design-system',
-            icon: <Palette className="h-4 w-4" />,
-          },
         ],
       },
     ],
@@ -227,9 +206,9 @@ export function AppShell({
 
   const mobileTabs = useMemo<MobileTabItem[]>(
     () => [
-      { id: 'dash', label: t('nav.dashboard'), to: '/dashboard', icon: <LayoutDashboard className="h-4 w-4" /> },
-      { id: 'users', label: t('nav.users'), to: '/users', icon: <Users className="h-4 w-4" /> },
-      { id: 'inbox', label: t('nav.inbox'), to: '/inbox', icon: <Inbox className="h-4 w-4" /> },
+      { id: 'shock', label: 'Shock', to: '/compass/shock-recovery', icon: <Activity className="h-4 w-4" /> },
+      { id: 'workforce', label: 'Workforce', to: '/compass/workforce-strain', icon: <HeartPulse className="h-4 w-4" /> },
+      { id: 'levers', label: 'Levers', to: '/compass/efficiency-levers', icon: <Gauge className="h-4 w-4" /> },
       { id: 'settings', label: t('nav.settings'), to: '/settings', icon: <Settings className="h-4 w-4" /> },
     ],
     [t],
@@ -263,7 +242,7 @@ export function NotFoundRoute() {
   return (
     <NotFoundPage
       onGoHome={() => {
-        void navigate('/dashboard');
+        void navigate('/compass/shock-recovery');
       }}
     />
   );

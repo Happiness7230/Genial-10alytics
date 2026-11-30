@@ -45,6 +45,10 @@ export function applyLocaleToDocument(locale: LocaleCode): void {
 
 const MESSAGES = {
   en: {
+    'nav.compass': 'Capacity Compass',
+    'nav.shockRecovery': '1. Shock & Recovery',
+    'nav.workforceStrain': '2. Workforce Strain',
+    'nav.efficiencyLevers': '3. Efficiency Levers',
     'nav.overview': 'Overview',
     'nav.dashboard': 'Dashboard',
     'nav.users': 'Users',
@@ -79,6 +83,10 @@ const MESSAGES = {
     'onboarding.subtitle': 'Complete these steps to launch your production workspace.',
   },
   fr: {
+    'nav.compass': 'Capacity Compass',
+    'nav.shockRecovery': '1. Choc & Reprise',
+    'nav.workforceStrain': '2. Tension RH',
+    'nav.efficiencyLevers': "3. Leviers d'efficience",
     'nav.overview': 'Aperçu',
     'nav.dashboard': 'Tableau de bord',
     'nav.users': 'Utilisateurs',
@@ -113,6 +121,10 @@ const MESSAGES = {
     'onboarding.subtitle': 'Complétez ces étapes pour lancer votre espace.',
   },
   ar: {
+    'nav.compass': 'بوصلة السعة الصحية',
+    'nav.shockRecovery': '1. الصدمة والتعافي',
+    'nav.workforceStrain': '2. إجهاد القوى العاملة',
+    'nav.efficiencyLevers': '3. روافع الكفاءة',
     'nav.overview': 'نظرة عامة',
     'nav.dashboard': 'لوحة التحكم',
     'nav.users': 'المستخدمون',
